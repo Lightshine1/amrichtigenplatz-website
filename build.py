@@ -58,6 +58,11 @@ T = {
   "beta_subject": "Beta-Test: {app}",
   "beta_body": "Hallo,\n\nich möchte die App gern vorab testen.\n\nVorname: \nApp: {app}\nGerät ({dev}): \n",
   "or": "oder",
+  "beta_badge": "Beta",
+  "beta_download": "Beta kostenlos laden",
+  "beta_dl_title": "Beta-Version zum Testen",
+  "beta_dl_text": "{app} ist fast fertig. Du kannst die Beta-Version schon jetzt kostenlos laden und ausprobieren. Hilf uns mit deinem Feedback, sie besser zu machen. Als Dankeschön bekommst du die fertige App kostenlos.",
+  "beta_dl_steps": ["Beta-Version laden und installieren.", "Schreib uns eine kurze E-Mail mit deinem Vornamen und der App – so wissen wir, dass du mittestest, und können dir die fertige App schicken.", "Fehler, Ideen und Lob gern jederzeit an dieselbe Adresse."],
   "plat": {"mac": "Mac", "iphone": "iPhone", "ipad": "iPad"},
   "updated": "Stand",
   "other_lang": "English", "lang_label": "Sprache",
@@ -97,6 +102,11 @@ T = {
   "beta_subject": "Beta test: {app}",
   "beta_body": "Hello,\n\nI'd like to test the app before release.\n\nFirst name: \nApp: {app}\nDevice ({dev}): \n",
   "or": "or",
+  "beta_badge": "Beta",
+  "beta_download": "Download beta for free",
+  "beta_dl_title": "Beta version for testing",
+  "beta_dl_text": "{app} is almost ready. You can download the beta version for free and try it now. Help us make it better with your feedback. As a thank-you, you'll get the finished app for free.",
+  "beta_dl_steps": ["Download and install the beta version.", "Send us a short email with your first name and the app – so we know you're testing and can send you the finished app.", "Bugs, ideas and praise are welcome any time at the same address."],
   "plat": {"mac": "Mac", "iphone": "iPhone", "ipad": "iPad"},
   "updated": "Last updated",
   "other_lang": "Deutsch", "lang_label": "Language",
@@ -236,7 +246,7 @@ def store_button(a, lang, R):
         size_s = (f"{size:.1f} MB".replace(".", ",") if lang == "de" else f"{size:.1f} MB")
         note = t["download_note"].format(v=e(dl["version"]), size=size_s, req=e(dl["requires"][lang]))
         href = dl.get("url") or R("downloads/" + dl["file"])  # url = GitHub-Release (zählt Downloads, ohne Cookies)
-        btns.append(f'<a class="btn" href="{e(href)}" download>{DOWNLOAD_SVG}{t["download"]}</a>')
+        btns.append(f'<a class="btn" href="{e(href)}" download>{DOWNLOAD_SVG}{t["beta_download"] if beta_download(a) else t["download"]}</a>')
     if a.get("appstore_url"):
         btns.append(f'<a class="btn" href="{e(a["appstore_url"])}">{APPLE_SVG}{t["appstore"]}</a>')
     if not btns:
@@ -262,8 +272,12 @@ def released(a):
     return bool(a.get("appstore_url") or a.get("download"))
 
 def beta_open(a):
-    """Beta-Einladung zeigen: unveröffentlicht und nicht ausdrücklich "beta": false."""
+    """Beta-Einladung (TestFlight) zeigen: unveröffentlicht und nicht ausdrücklich "beta": false."""
     return not released(a) and a.get("beta", True)
+
+def beta_download(a):
+    """Beta als Direkt-Download (Mac-App ohne App Store): "beta": true und "download" vorhanden, kein App-Store-Link."""
+    return a.get("beta") is True and bool(a.get("download")) and not a.get("appstore_url")
 
 def devices(a, lang):
     names = [T[lang]["plat"][p] for p in a["platforms"]]
@@ -278,6 +292,18 @@ def beta_mailto(a, lang):
 
 def beta_box(a, lang, R):
     t = T[lang]
+    if beta_download(a):
+        steps = "".join(f"<li>{e(x)}</li>" for x in t["beta_dl_steps"])
+        return f"""
+<section class="wrap">
+  <div class="beta" id="beta">
+    <h2>{t['beta_dl_title']}</h2>
+    <p>{e(t['beta_dl_text'].format(app=nm(a, lang)))}</p>
+    <ol>{steps}</ol>
+    <p><a class="btn" href="{e(beta_mailto(a, lang))}">{t['beta_mail']}</a></p>
+    <p class="dl-note">{e(SITE['email'])} · <a href="{R(PATHS['privacy'][lang])}#beta">{t['beta_privacy']}</a></p>
+  </div>
+</section>"""
     steps = "".join(f"<li>{e(x.format(dev=devices(a, lang)))}</li>" for x in t["beta_steps"])
     return f"""
 <section class="wrap">
@@ -353,7 +379,8 @@ def build_home(apps, lang):
     t = T[lang]; path = PATHS["home"][lang]; R = lambda p: rel(path, p)
     def card(a):
         L = a[lang]; ap = app_path(a["slug"], lang)
-        badge = "" if released(a) else f'<span class="badge">{t["soon"]}</span>'
+        badge = (f'<span class="badge">{t["beta_badge"]}</span>' if beta_download(a)
+                 else "" if released(a) else f'<span class="badge">{t["soon"]}</span>')
         return f"""
   <a class="card" href="{R(ap)}">
     <img class="icon" src="{R('assets/apps/' + a['slug'] + '/icon-256.webp')}" alt="" width="96" height="96">
@@ -416,7 +443,7 @@ def build_app(a, lang):
       {store_button(a, lang, R)}
     </div>
   </div>
-</section>{beta_box(a, lang, R) if beta_open(a) else ""}
+</section>{beta_box(a, lang, R) if (beta_open(a) or beta_download(a)) else ""}
 <section class="wrap">
   {shots}
   <div class="cols">
@@ -539,6 +566,7 @@ def build_privacy(apps, lang):
 <h2 id="beta">5. Anmeldung als Beta-Tester</h2>
 <p>Wenn du dich per E-Mail als Beta-Tester meldest, verarbeiten wir deine E-Mail-Adresse, deinen Vornamen, die gewünschte App und dein Gerät. Wir nutzen diese Angaben, um dich über TestFlight zum Test einzuladen, mit dir über den Test zu kommunizieren und dir nach der Veröffentlichung die fertige App zukommen zu lassen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (deine Teilnahme am Test auf deine Anfrage hin).</p>
 <p>Für die Einladung geben wir deine E-Mail-Adresse und deinen Vornamen an Apple weiter (TestFlight, ein Dienst der Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irland). Während des Tests übermittelt TestFlight uns nach den Bedingungen von Apple Informationen wie Absturzberichte, Gerätetyp, Systemversion sowie dein Feedback und deine Screenshots, wenn du sie absendest. Für die Verarbeitung durch Apple gilt die Datenschutzerklärung von Apple.</p>
+<p>Bei Mac-Apps, die wir als Beta-Version direkt über diese Website zum Download anbieten, entfällt die Weitergabe an Apple; dein Feedback erhalten wir dann nur, wenn du es uns per E-Mail schickst.</p>
 <p>Wir löschen deine Angaben, wenn der Test beendet ist und du die fertige App erhalten hast, oder früher, wenn du uns darum bittest. Du kannst die Teilnahme jederzeit beenden, z. B. per E-Mail an {s['email']} oder indem du die Beta-App in TestFlight entfernst.</p>
 <h2>6. Links zum App Store</h2>
 <p>Links zum App Store führen zu Angeboten der Apple Inc. bzw. Apple Distribution International Ltd. Erst wenn du einen solchen Link anklickst, werden Daten an Apple übermittelt. Für Käufe und Downloads im App Store gilt die Datenschutzerklärung von Apple.</p>
@@ -563,6 +591,7 @@ def build_privacy(apps, lang):
 <h2 id="beta">5. Beta tester sign-up</h2>
 <p>If you sign up as a beta tester by email, we process your email address, first name, the app you want to test and your device. We use this to invite you to the test via TestFlight, to communicate with you about the test and to give you the finished app after release. The legal basis is Art. 6(1)(b) GDPR (your participation in the test at your request).</p>
 <p>For the invitation we pass your email address and first name to Apple (TestFlight, a service of Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Ireland). During the test, under Apple's terms, TestFlight provides us with information such as crash reports, device type, system version, and your feedback and screenshots when you send them. Processing by Apple is subject to Apple's privacy policy.</p>
+<p>For Mac apps that we offer as a beta download directly on this website, nothing is passed to Apple; we only receive your feedback if you email it to us.</p>
 <p>We delete your details once the test has ended and you have received the finished app, or earlier if you ask us to. You can stop taking part at any time, e.g. by emailing {s['email']} or by removing the beta app in TestFlight.</p>
 <h2>6. Links to the App Store</h2>
 <p>Links to the App Store lead to services of Apple Inc. and Apple Distribution International Ltd. Data is only transferred to Apple once you click such a link. Purchases and downloads in the App Store are subject to Apple's privacy policy.</p>
