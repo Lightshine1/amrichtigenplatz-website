@@ -1,0 +1,42 @@
+{
+  "slug": "stem-player",
+  "name": "Stem Player",
+  "category": "music",
+  "platforms": [
+    "mac"
+  ],
+  "appstore_url": null,
+  "price": null,
+  "order": 8,
+  "privacy_updated": {
+    "de": "November 2026",
+    "en": "November 2026"
+  },
+  "de": {
+    "subtitle": "Lieder in Spuren zerlegen und üben",
+    "promo": "Stem Player trennt jedes Lied auf deinem Mac in Gesang und Instrumente. Leiser drehen, was du selbst spielst, Tonart und Tempo anpassen, Abschnitte wiederholen – und dein ganzes Team übt mit, am Handy."
+  },
+  "en": {
+    "subtitle": "Split songs into stems and practise",
+    "promo": "Stem Player splits any song into vocals and instruments right on your Mac. Turn down the part you play, change key and tempo, loop sections – and your whole team practises along on their phones."
+  },
+  "screenshots": {
+    "mac": [
+      "macos-1-mischpult",
+      "macos-2-abschnitte",
+      "macos-3-einstellungen"
+    ],
+    "iphone": [
+      "iphone-1-player",
+      "iphone-2-spuren",
+      "iphone-3-lieder"
+    ]
+  },
+  "beta_direct": true,
+  "screens_label": {
+    "iphone": {
+      "de": "Team-Web-App am Handy",
+      "en": "Team web app on the phone"
+    }
+  }
+}

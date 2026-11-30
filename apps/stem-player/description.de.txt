@@ -1,0 +1,35 @@
+Stem Player ist für Musikerinnen und Musiker, Lobpreisteams und Bands, die Lieder gezielt üben wollen. Die App zerlegt ein Lied in seine einzelnen Spuren. Du hörst genau das, was du brauchst – und drehst leiser, was du selbst spielst oder singst.
+
+LIEDER IN SPUREN TRENNEN
+• Gesang und Instrumental getrennt
+• Lead-Gesang und Backing-Vocals einzeln
+• Einzelne Instrumente: Schlagzeug, Bass, Gitarre, Klavier, Keys/Pads
+• Die Trennung läuft komplett auf deinem Mac – keine Cloud, kein Hochladen
+• Warteschlange und Nachtlauf: Lieder einfach hineinziehen, der Mac trennt sie über Nacht
+
+ÜBEN WIE IM PROBERAUM
+• Mischpult mit Lautstärke, Solo und Stumm für jede Spur
+• Tonart in Halbtonschritten ändern, ohne dass sich das Tempo ändert
+• Tempo langsamer oder schneller, ohne dass sich die Tonart ändert
+• Klick und Einzählen im erkannten Takt
+• Tonart und Tempo werden automatisch erkannt
+
+ABSCHNITTE
+• Strophe, Refrain und Zwischenspiel werden automatisch erkannt
+• Per Klick zu jedem Abschnitt springen
+• Abschnitt in der Schleife wiederholen, eigene Marken setzen
+
+FÜRS GANZE TEAM
+• Mit einem Klick als Web-App fürs Team veröffentlichen
+• Mitmusiker üben am Handy oder Tablet – ohne eigene App, einfach im Browser
+• Auch dort: Tonart, Tempo, Spuren einzeln, Abschnitte und Schleife
+• Lieder für unterwegs offline speichern
+• Passwortgeschützt auf eurem eigenen Webspace
+
+EINFACH ZU BEDIENEN
+• Audiodateien hineinziehen – fertig
+• Lautstärken, Tonart und Ansicht werden pro Lied gemerkt
+• Für Mac mit Apple-Chip
+
+BETA
+Stem Player ist in der Beta-Phase. Du möchtest die App vorab testen? Melde dich gern als Beta-Tester an.

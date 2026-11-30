@@ -62,6 +62,8 @@ T = {
   "tf_btn": "Jetzt Beta testen",
   "tf_steps": ["Installiere die kostenlose App „TestFlight“ aus dem App Store.", "Öffne den Beta-Link auf deinem {dev} und tippe auf „Akzeptieren“ und „Installieren“.", "Fehler, Ideen und Lob gern direkt in TestFlight oder per E-Mail an uns."],
   "beta_download": "Beta kostenlos laden",
+  "bd_text": "{app} ist fast fertig. Teste die Beta-Version schon jetzt und hilf mit deinem Feedback, sie besser zu machen.",
+  "bd_steps": ["Schreib uns eine kurze E-Mail mit deinem Vornamen und deinem Gerät ({dev}).", "Du bekommst von uns einen Download-Link für die Beta-Version.", "App öffnen, Lieder hineinziehen – und Feedback gern per E-Mail an uns."],
   "beta_dl_title": "Beta-Version zum Testen",
   "beta_dl_text": "{app} ist fast fertig. Du kannst die Beta-Version schon jetzt kostenlos laden und ausprobieren. Hilf uns mit deinem Feedback, sie besser zu machen. Als Dankeschön bekommst du die fertige App kostenlos.",
   "beta_dl_steps": ["Beta-Version laden und installieren.", "Schreib uns eine kurze E-Mail mit deinem Vornamen und der App – so wissen wir, dass du mittestest, und können dir die fertige App schicken.", "Fehler, Ideen und Lob gern jederzeit an dieselbe Adresse."],
@@ -108,6 +110,8 @@ T = {
   "tf_btn": "Join the beta",
   "tf_steps": ["Install the free “TestFlight” app from the App Store.", "Open the beta link on your {dev} and tap “Accept” and “Install”.", "Bugs, ideas and praise are welcome right in TestFlight or by email."],
   "beta_download": "Download beta for free",
+  "bd_text": "{app} is almost ready. Try the beta now and help make it better with your feedback.",
+  "bd_steps": ["Send us a short email with your first name and your device ({dev}).", "We'll send you a download link for the beta.", "Open the app, drop in your songs – and send us your feedback by email."],
   "beta_dl_title": "Beta version for testing",
   "beta_dl_text": "{app} is almost ready. You can download the beta version for free and try it now. Help us make it better with your feedback. As a thank-you, you'll get the finished app for free.",
   "beta_dl_steps": ["Download and install the beta version.", "Send us a short email with your first name and the app – so we know you're testing and can send you the finished app.", "Bugs, ideas and praise are welcome any time at the same address."],
@@ -311,14 +315,15 @@ def beta_box(a, lang, R):
   </div>
 </section>"""
     tf = a.get("testflight_url")
-    steps = "".join(f"<li>{e(x.format(dev=devices(a, lang)))}</li>" for x in t["tf_steps" if tf else "beta_steps"])
+    direct = a.get("beta_direct") and not tf  # Beta per Download-Link statt TestFlight
+    steps = "".join(f"<li>{e(x.format(dev=devices(a, lang)))}</li>" for x in t["tf_steps" if tf else ("bd_steps" if direct else "beta_steps")])
     btn = (f'<a class="btn" href="{e(tf)}">{APPLE_SVG}{t["tf_btn"]}</a>' if tf
            else f'<a class="btn" href="{e(beta_mailto(a, lang))}">{t["beta_mail"]}</a>')
     return f"""
 <section class="wrap">
   <div class="beta" id="beta">
     <h2>{t['beta_title']}</h2>
-    <p>{e(t['beta_text'].format(app=nm(a, lang)))}</p>
+    <p>{e(t['bd_text' if direct else 'beta_text'].format(app=nm(a, lang)))}</p>
     <ol>{steps}</ol>
     <p>{btn}</p>
     <p class="dl-note">{e(SITE['email'])} · <a href="{R(PATHS['privacy'][lang])}#beta">{t['beta_privacy']}</a></p>
@@ -429,7 +434,8 @@ def build_app(a, lang):
     path = app_path(slug, lang); R = lambda p: rel(path, p)
     other = "en" if lang == "de" else "de"
     shots = ""
-    for kind, label, cls in [("mac", t["screens_mac"], "shots-mac"), ("iphone", t["screens_iphone"], "shots-phone")]:
+    own = a.get("screens_label", {})  # optional eigene Überschriften je Art, z. B. für eine Web-App
+    for kind, label, cls in [("mac", own.get("mac", {}).get(lang, t["screens_mac"]), "shots-mac"), ("iphone", own.get("iphone", {}).get(lang, t["screens_iphone"]), "shots-phone")]:
         names = a.get("screenshots", {}).get(kind, [])
         if not names: continue
         imgs = "".join(

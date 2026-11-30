@@ -1,0 +1,36 @@
+Stem Player is made for musicians, worship teams and bands who want to practise songs properly. The app splits a song into its individual stems. You hear exactly what you need – and turn down the part you play or sing yourself.
+
+SPLIT SONGS INTO STEMS
+• Vocals and instrumental separately
+• Lead vocals and backing vocals on their own
+• Individual instruments: drums, bass, guitar, piano, keys/pads
+• Separation runs entirely on your Mac – no cloud, no uploading
+• Queue and overnight mode: drop in your songs, your Mac splits them overnight
+
+PRACTISE LIKE IN THE REHEARSAL ROOM
+• Mixer with volume, solo and mute for every stem
+• Change the key in semitones without changing the tempo
+• Slow down or speed up without changing the key
+• Click and count-in on the detected beat
+• Key and tempo are detected automatically
+
+SECTIONS
+• Verse, chorus and interlude are detected automatically
+• Jump to any section with one click
+• Loop a section, set your own markers
+
+FOR THE WHOLE TEAM
+• Publish to your team as a web app with one click
+• Band members practise on their phone or tablet – no app needed, right in the browser
+• Key, tempo, individual stems, sections and loop there, too
+• Save songs offline for on the go
+• Password-protected on your own web space
+
+EASY TO USE
+• Drag in audio files – done
+• Volumes, key and view are remembered per song
+• For Macs with Apple silicon
+• The app is currently available in German
+
+BETA
+Stem Player is in beta. Would you like to try it early? Sign up as a beta tester.
