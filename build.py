@@ -59,6 +59,8 @@ T = {
   "beta_body": "Hallo,\n\nich möchte die App gern vorab testen.\n\nVorname: \nApp: {app}\nGerät ({dev}): \n",
   "or": "oder",
   "beta_badge": "Beta",
+  "tf_btn": "Jetzt Beta testen",
+  "tf_steps": ["Installiere die kostenlose App „TestFlight“ aus dem App Store.", "Öffne den Beta-Link auf deinem {dev} und tippe auf „Akzeptieren“ und „Installieren“.", "Fehler, Ideen und Lob gern direkt in TestFlight oder per E-Mail an uns."],
   "beta_download": "Beta kostenlos laden",
   "beta_dl_title": "Beta-Version zum Testen",
   "beta_dl_text": "{app} ist fast fertig. Du kannst die Beta-Version schon jetzt kostenlos laden und ausprobieren. Hilf uns mit deinem Feedback, sie besser zu machen. Als Dankeschön bekommst du die fertige App kostenlos.",
@@ -103,6 +105,8 @@ T = {
   "beta_body": "Hello,\n\nI'd like to test the app before release.\n\nFirst name: \nApp: {app}\nDevice ({dev}): \n",
   "or": "or",
   "beta_badge": "Beta",
+  "tf_btn": "Join the beta",
+  "tf_steps": ["Install the free “TestFlight” app from the App Store.", "Open the beta link on your {dev} and tap “Accept” and “Install”.", "Bugs, ideas and praise are welcome right in TestFlight or by email."],
   "beta_download": "Download beta for free",
   "beta_dl_title": "Beta version for testing",
   "beta_dl_text": "{app} is almost ready. You can download the beta version for free and try it now. Help us make it better with your feedback. As a thank-you, you'll get the finished app for free.",
@@ -251,7 +255,9 @@ def store_button(a, lang, R):
         btns.append(f'<a class="btn" href="{e(a["appstore_url"])}">{APPLE_SVG}{t["appstore"]}</a>')
     if not btns:
         if beta_open(a):
-            return f'<div class="btns"><span class="soon">{t["soon"]}</span><a class="btn" href="{R(app_path(a["slug"], lang))}#beta">{t["beta_btn"]}</a></div>'
+            href = e(a["testflight_url"]) if a.get("testflight_url") else f'{R(app_path(a["slug"], lang))}#beta'
+            label = t["tf_btn"] if a.get("testflight_url") else t["beta_btn"]
+            return f'<div class="btns"><span class="soon">{t["soon"]}</span><a class="btn" href="{href}">{label}</a></div>'
         return f'<span class="soon">{t["soon"]}</span>'
     out = '<div class="btns">' + "".join(btns) + "</div>"
     if dl:
@@ -304,14 +310,17 @@ def beta_box(a, lang, R):
     <p class="dl-note">{e(SITE['email'])} · <a href="{R(PATHS['privacy'][lang])}#beta">{t['beta_privacy']}</a></p>
   </div>
 </section>"""
-    steps = "".join(f"<li>{e(x.format(dev=devices(a, lang)))}</li>" for x in t["beta_steps"])
+    tf = a.get("testflight_url")
+    steps = "".join(f"<li>{e(x.format(dev=devices(a, lang)))}</li>" for x in t["tf_steps" if tf else "beta_steps"])
+    btn = (f'<a class="btn" href="{e(tf)}">{APPLE_SVG}{t["tf_btn"]}</a>' if tf
+           else f'<a class="btn" href="{e(beta_mailto(a, lang))}">{t["beta_mail"]}</a>')
     return f"""
 <section class="wrap">
   <div class="beta" id="beta">
     <h2>{t['beta_title']}</h2>
     <p>{e(t['beta_text'].format(app=nm(a, lang)))}</p>
     <ol>{steps}</ol>
-    <p><a class="btn" href="{e(beta_mailto(a, lang))}">{t['beta_mail']}</a></p>
+    <p>{btn}</p>
     <p class="dl-note">{e(SITE['email'])} · <a href="{R(PATHS['privacy'][lang])}#beta">{t['beta_privacy']}</a></p>
   </div>
 </section>"""

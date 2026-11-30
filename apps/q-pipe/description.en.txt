@@ -1,0 +1,31 @@
+Q-Pipe is a fast, clear CRM for freelancers, small businesses and sales teams. Every deal is a card, every stage a column – just drag the card along as things move forward. You see at a glance where every offer stands and what to do next.
+
+PIPELINES
+• As many pipelines as you like, with your own stages, colors and symbols
+• Drag cards between stages, mark them won, lost or on ice
+• Follow-up pipelines: after closing, a deal moves on automatically, e.g. into order processing
+• A hint when a deal has been idle too long, and a yellow dot when nothing is planned
+• Project pipelines with milestones and to-do templates
+
+CONTACTS AND ACTIVITIES
+• People and companies kept separate from deals, with any custom fields
+• Calls, emails, meetings, tasks, notes and documents in one timeline
+• Emails from and to your contacts are linked automatically (IMAP)
+• Meetings and reminders in your calendar, daily overview
+• Voice notes with on-device transcription
+
+QUICK ENTRY
+• Smart entry: just type “Call back tomorrow at 10” – Q-Pipe recognizes the kind of activity and the date
+• Create a deal from a photo, screenshot or the clipboard (on-device text recognition)
+• Documents per contact in their own folder, in iCloud Drive if you like
+
+OVERVIEW
+• Reports by stage, month and win rate
+• Map of all contacts
+• CSV export, backup to a file
+
+YOUR DATA STAYS YOURS
+Q-Pipe has no account and no server of its own. Syncing runs through your private iCloud – we never see your data. No ads, no tracking.
+
+PRICE
+Try every feature free for 30 days, then buy once – no subscription. Buying on the Mac also unlocks iPad and iPhone, buying on the iPad also unlocks iPhone. Without a purchase everything stays readable, nothing is lost.

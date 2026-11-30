@@ -1,0 +1,26 @@
+{
+  "slug": "q-pipe",
+  "name": "Q-Pipe",
+  "category": "productivity",
+  "platforms": ["mac", "iphone", "ipad"],
+  "appstore_url": null,
+  "testflight_url": "https://testflight.apple.com/join/dRrEs5f4",
+  "price": {
+    "de": "30 Tage kostenlos testen, dann einmalig: Mac 29,99 € (inkl. iPad und iPhone), iPad 9,99 € (inkl. iPhone), iPhone 4,99 €",
+    "en": "Free 30-day trial, then a one-time purchase: Mac €29.99 (includes iPad and iPhone), iPad €9.99 (includes iPhone), iPhone €4.99"
+  },
+  "order": 7,
+  "privacy_updated": {"de": "November 2026", "en": "November 2026"},
+  "de": {
+    "subtitle": "Kunden & Verkauf im Blick",
+    "promo": "Vom ersten Anruf bis zum Abschluss: Q-Pipe zeigt jeden Vorgang als Karte in deiner Pipeline – auf Mac, iPad und iPhone, abgeglichen über deine eigene iCloud."
+  },
+  "en": {
+    "subtitle": "Clients & sales at a glance",
+    "promo": "From first call to closed deal: Q-Pipe shows every deal as a card in your pipeline – on Mac, iPad and iPhone, synced through your own iCloud."
+  },
+  "screenshots": {
+    "mac": ["macos-1-pipeline", "macos-2-deal", "macos-3-activities", "macos-4-contacts"],
+    "iphone": ["iphone-1-pipeline", "iphone-2-deal", "iphone-3-activities", "iphone-4-contacts", "iphone-5-report"]
+  }
+}
