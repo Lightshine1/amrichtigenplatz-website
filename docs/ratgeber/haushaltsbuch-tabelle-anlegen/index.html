@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haushaltsbuch als Tabelle anlegen – in 10 Minuten, ohne Excel-Kenntnisse – amrichtigenplatz</title>
+<meta name="description" content="Schritt für Schritt ein einfaches Haushaltsbuch mit Datum, Kategorie und Betrag anlegen und mit SUMME und SUMMEWENNS automatisch auswerten – auf Mac, iPhone oder iPad.">
+<link rel="canonical" href="https://amrichtigenplatz.de/ratgeber/haushaltsbuch-tabelle-anlegen/">
+<link rel="alternate" hreflang="de" href="https://amrichtigenplatz.de/ratgeber/haushaltsbuch-tabelle-anlegen/">
+<link rel="alternate" hreflang="en" href="https://amrichtigenplatz.de/en/guides/household-budget-spreadsheet/">
+<link rel="icon" type="image/png" href="../../static/favicon.png">
+<link rel="apple-touch-icon" href="../../static/apple-touch-icon.png">
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../"><img src="../../static/logo.png" alt="" width="34" height="38"><span>amrichtigenplatz</span></a>
+    <nav>
+      <a href="../../#apps">Apps</a>
+      <a href="../../ratgeber/">Ratgeber</a>
+      <a href="../../support/">Support</a>
+      <a class="lang" href="../../en/guides/household-budget-spreadsheet/" hreflang="en" lang="en" aria-label="Sprache: English">EN</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<article class="wrap prose guide">
+  <p class="cat"><a href="../../ratgeber/">Ratgeber</a></p>
+  <h1>Haushaltsbuch als Tabelle anlegen – in 10 Minuten, ohne Excel-Kenntnisse</h1>
+  <p class="lead">Schritt für Schritt ein einfaches Haushaltsbuch mit Datum, Kategorie und Betrag anlegen und mit SUMME und SUMMEWENNS automatisch auswerten – auf Mac, iPhone oder iPad.</p>
+  <p>Wer wissen will, wohin das Geld jeden Monat verschwindet, braucht keine teure Finanz-App und kein Konto bei einem Dienst. Eine einfache Tabelle reicht völlig – wenn sie gut aufgebaut ist. So geht es in zehn Minuten.</p>
+<h2>1. Drei Spalten genügen</h2>
+<p>Lege in der ersten Zeile diese Überschriften an:</p>
+<pre>A: Datum    B: Kategorie    C: Betrag    D: Notiz</pre>
+<p>Darunter kommt jede Ausgabe in eine eigene Zeile, zum Beispiel <em>03.11.2026 · Lebensmittel · 42,80 · Wocheneinkauf</em>. Einnahmen trägst du einfach mit Pluszeichen ein und Ausgaben als negative Zahl – oder du führst Einnahmen auf einem eigenen Blatt.</p>
+<h2>2. Feste Kategorien festlegen</h2>
+<p>Damit die Auswertung funktioniert, müssen die Kategorien immer gleich geschrieben sein. Bewährt haben sich etwa zehn: <em>Wohnen, Lebensmittel, Auto, Versicherungen, Kleidung, Freizeit, Gesundheit, Kinder, Spenden, Sonstiges</em>. Weniger ist mehr – zu viele Kategorien machen die Übersicht unübersichtlich.</p>
+<h2>3. Summe für den Monat</h2>
+<p>Unter die Liste oder in eine freie Zelle kommt die Gesamtsumme:</p>
+<pre>=SUMME(C2:C200)</pre>
+<h2>4. Summe je Kategorie</h2>
+<p>Daneben eine kleine Übersicht: In Spalte F stehen die Kategorien untereinander, in Spalte G die Formel</p>
+<pre>=SUMMEWENNS(C$2:C$200;B$2:B$200;F2)</pre>
+<p>Sie addiert alle Beträge, deren Kategorie mit dem Wert in F2 übereinstimmt. Die Formel einmal schreiben und nach unten ausfüllen – fertig ist die Auswertung. Die Dollarzeichen sorgen dafür, dass der Bereich beim Ausfüllen gleich bleibt.</p>
+<h2>5. Ein Blatt pro Monat – oder eine lange Liste</h2>
+<p>Am einfachsten ist eine Datei pro Jahr mit einer langen Liste. Wer lieber Monate getrennt sieht, legt pro Monat eine Datei an und kopiert die Vorlage. Mit einer weiteren Bedingung lässt sich auch in einer langen Liste nach Monat filtern, zum Beispiel nur November:</p>
+<pre>=SUMMEWENNS(C$2:C$200;B$2:B$200;F2;A$2:A$200;"&gt;=01.11.2026";A$2:A$200;"&lt;01.12.2026")</pre>
+<h2>Tipps, damit man dranbleibt</h2>
+<ul><li><strong>Sofort eintragen:</strong> Am Handy direkt nach dem Einkauf geht es am schnellsten.</li><li><strong>Fixkosten einmal im Monat:</strong> Miete, Versicherungen und Abos am Monatsanfang gesammelt eintragen.</li><li><strong>Nicht auf den Cent:</strong> Lieber regelmäßig und grob als perfekt und gar nicht.</li></ul>
+<h2>Mit Blatt auf Mac, iPhone und iPad</h2>
+<p>Unsere App <strong>Blatt</strong> ist ein winziges Schreib- und Tabellenprogramm, das sofort startet. Sie rechnet mit rund 90 Funktionen wie SUMME, WENN oder SUMMEWENNS – mit deutschen Namen – und kennt Datumsangaben wie 03.11.2026. Speichert man die Datei in iCloud Drive, trägt man unterwegs am iPhone ein und wertet abends am Mac aus. Die Tabelle lässt sich als Excel-Datei speichern und als PDF drucken. Kein Konto, keine Werbung, keine Datensammlung.</p>
+  
+<aside class="guide-cta">
+  <a href="../../apps/blatt/"><img class="icon" src="../../assets/apps/blatt/icon-256.webp" alt="" width="84" height="84"></a>
+  <div>
+    <p class="cat">Am schnellsten geht es mit</p>
+    <h2><a href="../../apps/blatt/">Blatt</a></h2>
+    <p>Notizen und Tabellen ohne Ballast: Blatt ist nur wenige Megabyte groß, startet sofort und hat trotzdem alles, was man im Alltag wirklich braucht.</p>
+    <div class="btns"><a class="btn" href="https://apps.apple.com/app/blatt-notizen-tabellen/id6838786384"><svg viewBox="0 0 384 512" width="16" height="20" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Im App Store laden</a></div>
+  </div>
+</aside>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><strong>amrichtigenplatz GbR</strong><br>Weinbergsweg 17 · 97502 Euerbach</div>
+    <nav>
+      <a href="../../support/">Support</a>
+      <a href="../../datenschutz/">Datenschutz</a>
+      <a href="../../impressum/">Impressum</a>
+      <a href="../../en/guides/household-budget-spreadsheet/" lang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

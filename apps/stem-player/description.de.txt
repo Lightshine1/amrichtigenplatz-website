@@ -30,6 +30,7 @@ EINFACH ZU BEDIENEN
 • Audiodateien hineinziehen – fertig
 • Lautstärken, Tonart und Ansicht werden pro Lied gemerkt
 • Für Mac mit Apple-Chip
+• Die fertige App gibt es in mehreren Sprachen (die Beta ist auf Deutsch)
 
 BETA
 Stem Player ist in der Beta-Phase. Du möchtest die App vorab testen? Melde dich gern als Beta-Tester an.

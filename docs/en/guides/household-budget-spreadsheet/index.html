@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting up a household budget spreadsheet – in 10 minutes, no Excel skills needed – amrichtigenplatz</title>
+<meta name="description" content="Step by step: a simple household budget with date, category and amount, evaluated automatically with SUM and SUMIFS – on Mac, iPhone or iPad.">
+<link rel="canonical" href="https://amrichtigenplatz.de/en/guides/household-budget-spreadsheet/">
+<link rel="alternate" hreflang="en" href="https://amrichtigenplatz.de/en/guides/household-budget-spreadsheet/">
+<link rel="alternate" hreflang="de" href="https://amrichtigenplatz.de/ratgeber/haushaltsbuch-tabelle-anlegen/">
+<link rel="icon" type="image/png" href="../../../static/favicon.png">
+<link rel="apple-touch-icon" href="../../../static/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../../en/"><img src="../../../static/logo.png" alt="" width="34" height="38"><span>amrichtigenplatz</span></a>
+    <nav>
+      <a href="../../../en/#apps">Apps</a>
+      <a href="../../../en/guides/">Guides</a>
+      <a href="../../../en/support/">Support</a>
+      <a class="lang" href="../../../ratgeber/haushaltsbuch-tabelle-anlegen/" hreflang="de" lang="de" aria-label="Language: Deutsch">DE</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<article class="wrap prose guide">
+  <p class="cat"><a href="../../../en/guides/">Guides</a></p>
+  <h1>Setting up a household budget spreadsheet – in 10 minutes, no Excel skills needed</h1>
+  <p class="lead">Step by step: a simple household budget with date, category and amount, evaluated automatically with SUM and SUMIFS – on Mac, iPhone or iPad.</p>
+  <p>If you want to know where your money goes each month, you don't need an expensive finance app or an account with some service. A simple spreadsheet is completely enough – if it is set up well. Here is how in ten minutes.</p>
+<h2>1. Three columns are enough</h2>
+<p>Put these headings in the first row:</p>
+<pre>A: Date    B: Category    C: Amount    D: Note</pre>
+<p>Below that, every expense gets its own row, for example <em>11/03/2026 · Groceries · 42.80 · weekly shop</em>. Enter income as a positive number and expenses as negative numbers – or keep income on a separate sheet.</p>
+<h2>2. Fixed categories</h2>
+<p>For the evaluation to work, categories must always be spelled the same way. About ten work well: <em>Housing, Groceries, Car, Insurance, Clothing, Leisure, Health, Kids, Donations, Other</em>. Less is more – too many categories make the overview confusing.</p>
+<h2>3. Total for the month</h2>
+<p>Below the list or in a free cell goes the total:</p>
+<pre>=SUM(C2:C200)</pre>
+<h2>4. Total per category</h2>
+<p>Next to it, a small overview: column F lists the categories, column G has the formula</p>
+<pre>=SUMIFS(C$2:C$200,B$2:B$200,F2)</pre>
+<p>It adds up all amounts whose category matches the value in F2. Write the formula once and fill it down – your evaluation is done. The dollar signs keep the range fixed while filling.</p>
+<h2>5. One sheet per month – or one long list</h2>
+<p>The simplest approach is one file per year with one long list. If you prefer to see months separately, create one file per month from a template. With another condition you can also filter a long list by month, for example only November:</p>
+<pre>=SUMIFS(C$2:C$200,B$2:B$200,F2,A$2:A$200,"&gt;=11/01/2026",A$2:A$200,"&lt;12/01/2026")</pre>
+<h2>Tips for sticking with it</h2>
+<ul><li><strong>Enter it right away:</strong> on your phone straight after shopping is quickest.</li><li><strong>Fixed costs once a month:</strong> enter rent, insurance and subscriptions together at the start of the month.</li><li><strong>Not to the cent:</strong> regular and rough beats perfect and never.</li></ul>
+<h2>With Blatt on Mac, iPhone and iPad</h2>
+<p>Our app <strong>Blatt</strong> is a tiny writing and spreadsheet app that opens instantly. It calculates with about 90 functions such as SUM, IF or SUMIFS and understands dates. Save the file in iCloud Drive to enter expenses on your iPhone on the go and review them on your Mac in the evening. The sheet can be saved as an Excel file and printed as a PDF. No account, no ads, no data collection.</p>
+  
+<aside class="guide-cta">
+  <a href="../../../en/apps/blatt/"><img class="icon" src="../../../assets/apps/blatt/icon-256.webp" alt="" width="84" height="84"></a>
+  <div>
+    <p class="cat">The quickest way:</p>
+    <h2><a href="../../../en/apps/blatt/">Blatt</a></h2>
+    <p>Notes and spreadsheets without the bloat: Blatt is only a few megabytes, opens instantly and still has everything you really need day to day.</p>
+    <div class="btns"><a class="btn" href="https://apps.apple.com/app/blatt-notizen-tabellen/id6838786384"><svg viewBox="0 0 384 512" width="16" height="20" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Download on the App Store</a></div>
+  </div>
+</aside>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><strong>amrichtigenplatz GbR</strong><br>Weinbergsweg 17 · 97502 Euerbach</div>
+    <nav>
+      <a href="../../../en/support/">Support</a>
+      <a href="../../../en/privacy/">Privacy</a>
+      <a href="../../../en/legal-notice/">Legal notice</a>
+      <a href="../../../ratgeber/haushaltsbuch-tabelle-anlegen/" lang="de">Deutsch</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

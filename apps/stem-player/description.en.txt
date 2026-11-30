@@ -30,7 +30,7 @@ EASY TO USE
 • Drag in audio files – done
 • Volumes, key and view are remembered per song
 • For Macs with Apple silicon
-• The app is currently available in German
+• The beta is in German – the finished app will be available in several languages, including English
 
 BETA
 Stem Player is in beta. Would you like to try it early? Sign up as a beta tester.
