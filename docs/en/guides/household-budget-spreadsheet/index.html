@@ -45,8 +45,8 @@
 <pre>=SUMIFS(C$2:C$200,B$2:B$200,F2)</pre>
 <p>It adds up all amounts whose category matches the value in F2. Write the formula once and fill it down – your evaluation is done. The dollar signs keep the range fixed while filling.</p>
 <h2>5. One sheet per month – or one long list</h2>
-<p>The simplest approach is one file per year with one long list. If you prefer to see months separately, create one file per month from a template. With another condition you can also filter a long list by month, for example only November:</p>
-<pre>=SUMIFS(C$2:C$200,B$2:B$200,F2,A$2:A$200,"&gt;=11/01/2026",A$2:A$200,"&lt;12/01/2026")</pre>
+<p>The simplest approach is one file per year with one long list. If you prefer to see months separately, create one file per month from a template. To evaluate a long list by month, put <strong>=MONTH(A2)</strong> in a helper column E and add it as a second condition – for example only November:</p>
+<pre>=SUMIFS(C$2:C$200,B$2:B$200,F2,E$2:E$200,11)</pre>
 <h2>Tips for sticking with it</h2>
 <ul><li><strong>Enter it right away:</strong> on your phone straight after shopping is quickest.</li><li><strong>Fixed costs once a month:</strong> enter rent, insurance and subscriptions together at the start of the month.</li><li><strong>Not to the cent:</strong> regular and rough beats perfect and never.</li></ul>
 <h2>With Blatt on Mac, iPhone and iPad</h2>

@@ -45,8 +45,8 @@
 <pre>=SUMMEWENNS(C$2:C$200;B$2:B$200;F2)</pre>
 <p>Sie addiert alle Beträge, deren Kategorie mit dem Wert in F2 übereinstimmt. Die Formel einmal schreiben und nach unten ausfüllen – fertig ist die Auswertung. Die Dollarzeichen sorgen dafür, dass der Bereich beim Ausfüllen gleich bleibt.</p>
 <h2>5. Ein Blatt pro Monat – oder eine lange Liste</h2>
-<p>Am einfachsten ist eine Datei pro Jahr mit einer langen Liste. Wer lieber Monate getrennt sieht, legt pro Monat eine Datei an und kopiert die Vorlage. Mit einer weiteren Bedingung lässt sich auch in einer langen Liste nach Monat filtern, zum Beispiel nur November:</p>
-<pre>=SUMMEWENNS(C$2:C$200;B$2:B$200;F2;A$2:A$200;"&gt;=01.11.2026";A$2:A$200;"&lt;01.12.2026")</pre>
+<p>Am einfachsten ist eine Datei pro Jahr mit einer langen Liste. Wer lieber Monate getrennt sieht, legt pro Monat eine Datei an und kopiert die Vorlage. Wer in einer langen Liste nach Monat auswerten will, schreibt in eine Hilfsspalte E die Formel <strong>=MONAT(A2)</strong> und nimmt sie als zweite Bedingung dazu – zum Beispiel nur November:</p>
+<pre>=SUMMEWENNS(C$2:C$200;B$2:B$200;F2;E$2:E$200;11)</pre>
 <h2>Tipps, damit man dranbleibt</h2>
 <ul><li><strong>Sofort eintragen:</strong> Am Handy direkt nach dem Einkauf geht es am schnellsten.</li><li><strong>Fixkosten einmal im Monat:</strong> Miete, Versicherungen und Abos am Monatsanfang gesammelt eintragen.</li><li><strong>Nicht auf den Cent:</strong> Lieber regelmäßig und grob als perfekt und gar nicht.</li></ul>
 <h2>Mit Blatt auf Mac, iPhone und iPad</h2>
