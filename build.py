@@ -26,7 +26,7 @@ T = {
  "de": {
   "tagline": "Nützliche Apps für Mac, iPhone und iPad",
   "hero_title": "Mit kleinen Apps eine große Hilfe",
-  "hero_text": "Wir entwickeln übersichtliche Apps für Mac, iPhone und iPad – für den Alltag, für Musikerinnen und Musiker und für Kirchengemeinden. Ohne Werbung, ohne Abo-Zwang, mit Respekt vor deinen Daten.",
+  "hero_text": "Wir entwickeln übersichtliche Apps für Mac, iPhone und iPad – für den Alltag, für Musikerinnen und Musiker und für Gemeinden und Vereine. Ohne Werbung, ohne Abo-Zwang, mit Respekt vor deinen Daten.",
   "our_apps": "Unsere Apps",
   "coming": "Bald im App Store",
   "appstore": "Im App Store laden",
@@ -47,7 +47,17 @@ T = {
   "download_note": "Version {v} · {size} · {req}",
   "version": "Version",
   "requires": "Voraussetzung",
-  "cat": {"productivity": "Produktivität", "music": "Musik", "church": "Kirche & Gemeinde"},
+  "cat": {"productivity": "Produktivität", "music": "Musik", "church": "Gemeinden & Vereine"},
+  "soon": "Coming soon",
+  "beta_btn": "Beta-Tester werden",
+  "beta_title": "Beta-Tester werden",
+  "beta_text": "{app} ist fast fertig. Teste die App schon jetzt über TestFlight, Apples offizielles Testprogramm, und hilf mit deinem Feedback, sie besser zu machen. Als Dankeschön bekommst du die fertige App kostenlos.",
+  "beta_steps": ["Schreib uns eine kurze E-Mail mit deinem Vornamen, der App und deinem Gerät ({dev}).", "Du bekommst von Apple eine Einladung per E-Mail.", "Installiere die kostenlose App „TestFlight“ aus dem App Store, öffne die Einladung – fertig."],
+  "beta_mail": "Jetzt per E-Mail anmelden",
+  "beta_privacy": "Hinweise zum Datenschutz",
+  "beta_subject": "Beta-Test: {app}",
+  "beta_body": "Hallo,\n\nich möchte die App gern vorab testen.\n\nVorname: \nApp: {app}\nGerät ({dev}): \n",
+  "or": "oder",
   "plat": {"mac": "Mac", "iphone": "iPhone", "ipad": "iPad"},
   "updated": "Stand",
   "other_lang": "English", "lang_label": "Sprache",
@@ -55,7 +65,7 @@ T = {
  "en": {
   "tagline": "Useful apps for Mac, iPhone and iPad",
   "hero_title": "Small apps, big help",
-  "hero_text": "We build clear, focused apps for Mac, iPhone and iPad – for everyday tasks, for musicians and for church communities. No ads, no forced subscriptions, and respect for your data.",
+  "hero_text": "We build clear, focused apps for Mac, iPhone and iPad – for everyday tasks, for musicians and for churches and clubs. No ads, no forced subscriptions, and respect for your data.",
   "our_apps": "Our apps",
   "coming": "Coming soon to the App Store",
   "appstore": "Download on the App Store",
@@ -76,7 +86,17 @@ T = {
   "download_note": "Version {v} · {size} · {req}",
   "version": "Version",
   "requires": "Requirements",
-  "cat": {"productivity": "Productivity", "music": "Music", "church": "Church & community"},
+  "cat": {"productivity": "Productivity", "music": "Music", "church": "Churches & clubs"},
+  "soon": "Coming soon",
+  "beta_btn": "Become a beta tester",
+  "beta_title": "Become a beta tester",
+  "beta_text": "{app} is almost ready. Try it now through TestFlight, Apple's official testing program, and help make it better with your feedback. As a thank-you, you'll get the finished app for free.",
+  "beta_steps": ["Send us a short email with your first name, the app and your device ({dev}).", "You'll receive an invitation from Apple by email.", "Install the free “TestFlight” app from the App Store, open the invitation – done."],
+  "beta_mail": "Sign up by email",
+  "beta_privacy": "Privacy information",
+  "beta_subject": "Beta test: {app}",
+  "beta_body": "Hello,\n\nI'd like to test the app before release.\n\nFirst name: \nApp: {app}\nDevice ({dev}): \n",
+  "or": "or",
   "plat": {"mac": "Mac", "iphone": "iPhone", "ipad": "iPad"},
   "updated": "Last updated",
   "other_lang": "Deutsch", "lang_label": "Language",
@@ -220,7 +240,9 @@ def store_button(a, lang, R):
     if a.get("appstore_url"):
         btns.append(f'<a class="btn" href="{e(a["appstore_url"])}">{APPLE_SVG}{t["appstore"]}</a>')
     if not btns:
-        return f'<span class="soon">{t["coming"]}</span>'
+        if beta_open(a):
+            return f'<div class="btns"><span class="soon">{t["soon"]}</span><a class="btn" href="{R(app_path(a["slug"], lang))}#beta">{t["beta_btn"]}</a></div>'
+        return f'<span class="soon">{t["soon"]}</span>'
     out = '<div class="btns">' + "".join(btns) + "</div>"
     if dl:
         out += f'<p class="dl-note">{note}</p>'
@@ -232,6 +254,41 @@ APPLE_SVG = '<svg viewBox="0 0 384 512" width="16" height="20" aria-hidden="true
 
 def platforms(a, lang):
     return " · ".join(T[lang]["plat"][p] for p in a["platforms"])
+
+CAT_ORDER = ["productivity", "music", "church"]
+
+def released(a):
+    """Veröffentlicht = App-Store-Link oder Direkt-Download vorhanden."""
+    return bool(a.get("appstore_url") or a.get("download"))
+
+def beta_open(a):
+    """Beta-Einladung zeigen: unveröffentlicht und nicht ausdrücklich "beta": false."""
+    return not released(a) and a.get("beta", True)
+
+def devices(a, lang):
+    names = [T[lang]["plat"][p] for p in a["platforms"]]
+    return (", ".join(names[:-1]) + f" {T[lang]['or']} " + names[-1]) if len(names) > 1 else names[0]
+
+def beta_mailto(a, lang):
+    from urllib.parse import quote
+    t = T[lang]
+    subj = t["beta_subject"].format(app=nm(a, lang))
+    body = t["beta_body"].format(app=nm(a, lang), dev=devices(a, lang))
+    return f"mailto:{SITE['email']}?subject={quote(subj)}&body={quote(body)}"
+
+def beta_box(a, lang, R):
+    t = T[lang]
+    steps = "".join(f"<li>{e(x.format(dev=devices(a, lang)))}</li>" for x in t["beta_steps"])
+    return f"""
+<section class="wrap">
+  <div class="beta" id="beta">
+    <h2>{t['beta_title']}</h2>
+    <p>{e(t['beta_text'].format(app=nm(a, lang)))}</p>
+    <ol>{steps}</ol>
+    <p><a class="btn" href="{e(beta_mailto(a, lang))}">{t['beta_mail']}</a></p>
+    <p class="dl-note">{e(SITE['email'])} · <a href="{R(PATHS['privacy'][lang])}#beta">{t['beta_privacy']}</a></p>
+  </div>
+</section>"""
 
 # ---------------------------------------------------------------- Ratgeber
 def load_guides():
@@ -294,19 +351,26 @@ def build_guide(g, apps, lang):
 # ---------------------------------------------------------------- Seiten
 def build_home(apps, lang):
     t = T[lang]; path = PATHS["home"][lang]; R = lambda p: rel(path, p)
-    cards = []
-    for a in apps:
+    def card(a):
         L = a[lang]; ap = app_path(a["slug"], lang)
-        cards.append(f"""
+        badge = "" if released(a) else f'<span class="badge">{t["soon"]}</span>'
+        return f"""
   <a class="card" href="{R(ap)}">
     <img class="icon" src="{R('assets/apps/' + a['slug'] + '/icon-256.webp')}" alt="" width="96" height="96">
     <div class="card-body">
-      <div class="cat">{t['cat'].get(a['category'], '')}</div>
       <h3>{e(nm(a, lang))}</h3>
       <p>{e(L['subtitle'])}</p>
-      <div class="meta">{platforms(a, lang)}</div>
+      <div class="meta">{platforms(a, lang)} {badge}</div>
     </div>
-  </a>""")
+  </a>"""
+    cats = CAT_ORDER + sorted({a["category"] for a in apps} - set(CAT_ORDER))
+    groups = []
+    for c in cats:
+        ca = [a for a in apps if a["category"] == c]
+        if not ca:
+            continue
+        ca.sort(key=lambda a: (not released(a), a.get("order", 99), a["name"]))
+        groups.append(f'<h3 class="cat-head">{t["cat"].get(c, c)}</h3>\n  <div class="grid">{"".join(card(a) for a in ca)}\n  </div>')
     body = f"""
 <section class="hero">
   <div class="wrap hero-in">
@@ -320,8 +384,7 @@ def build_home(apps, lang):
 </section>
 <section class="wrap" id="apps">
   <h2>{t['our_apps']}</h2>
-  <div class="grid">{''.join(cards)}
-  </div>
+  {chr(10).join(groups)}
 </section>"""
     page(path, lang, f"amrichtigenplatz – {t['tagline']}", body, PATHS["home"]["en" if lang == "de" else "de"])
 
@@ -353,7 +416,7 @@ def build_app(a, lang):
       {store_button(a, lang, R)}
     </div>
   </div>
-</section>
+</section>{beta_box(a, lang, R) if beta_open(a) else ""}
 <section class="wrap">
   {shots}
   <div class="cols">
@@ -467,18 +530,22 @@ def build_privacy(apps, lang):
 <h2>1. Verantwortlicher</h2>
 <p>{contact_block('de')}<br>Telefon: {e(s['phone'])}</p>
 <h2>2. Kurz gesagt</h2>
-<p>Diese Website verwendet keine Cookies, kein Tracking, keine Analysedienste und keine eingebundenen Schriftarten oder Inhalte von Drittanbietern. Personenbezogene Daten fallen nur beim technisch notwendigen Abruf der Seiten (Server-Logdateien) und an, wenn du uns eine E-Mail schreibst.</p>
+<p>Diese Website verwendet keine Cookies, kein Tracking, keine Analysedienste und keine eingebundenen Schriftarten oder Inhalte von Drittanbietern. Personenbezogene Daten fallen nur beim technisch notwendigen Abruf der Seiten (Server-Logdateien) an und wenn du uns eine E-Mail schreibst, z. B. um dich als Beta-Tester anzumelden.</p>
 <h2>3. Hosting und Server-Logdateien</h2>
 <p>Die Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub B.V. (Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande) bzw. der GitHub, Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf der Seiten verarbeitet GitHub technisch notwendige Daten, insbesondere deine IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Seite sowie Browser- und Systemangaben, um die Website auszuliefern und vor Missbrauch zu schützen.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website. Dabei können Daten in die USA übermittelt werden. GitHub stützt solche Übermittlungen nach eigenen Angaben auf das EU-US Data Privacy Framework und Standardvertragsklauseln der EU-Kommission. Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 <h2>4. Kontakt per E-Mail</h2>
 <p>Wenn du uns per E-Mail kontaktierst, verarbeiten wir deine Angaben (E-Mail-Adresse, Name, Inhalt der Nachricht), um deine Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit deine Anfrage einen Vertrag oder dessen Anbahnung betrifft, ansonsten Art. 6 Abs. 1 lit. f DSGVO. Wir löschen die Daten, wenn sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
-<h2>5. Links zum App Store</h2>
+<h2 id="beta">5. Anmeldung als Beta-Tester</h2>
+<p>Wenn du dich per E-Mail als Beta-Tester meldest, verarbeiten wir deine E-Mail-Adresse, deinen Vornamen, die gewünschte App und dein Gerät. Wir nutzen diese Angaben, um dich über TestFlight zum Test einzuladen, mit dir über den Test zu kommunizieren und dir nach der Veröffentlichung die fertige App zukommen zu lassen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (deine Teilnahme am Test auf deine Anfrage hin).</p>
+<p>Für die Einladung geben wir deine E-Mail-Adresse und deinen Vornamen an Apple weiter (TestFlight, ein Dienst der Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irland). Während des Tests übermittelt TestFlight uns nach den Bedingungen von Apple Informationen wie Absturzberichte, Gerätetyp, Systemversion sowie dein Feedback und deine Screenshots, wenn du sie absendest. Für die Verarbeitung durch Apple gilt die Datenschutzerklärung von Apple.</p>
+<p>Wir löschen deine Angaben, wenn der Test beendet ist und du die fertige App erhalten hast, oder früher, wenn du uns darum bittest. Du kannst die Teilnahme jederzeit beenden, z. B. per E-Mail an {s['email']} oder indem du die Beta-App in TestFlight entfernst.</p>
+<h2>6. Links zum App Store</h2>
 <p>Links zum App Store führen zu Angeboten der Apple Inc. bzw. Apple Distribution International Ltd. Erst wenn du einen solchen Link anklickst, werden Daten an Apple übermittelt. Für Käufe und Downloads im App Store gilt die Datenschutzerklärung von Apple.</p>
-<h2>6. Unsere Apps</h2>
+<h2>7. Unsere Apps</h2>
 <p>Für jede App gibt es eine eigene Datenschutzerklärung:</p>
 <ul>{applinks}</ul>
-<h2>7. Deine Rechte</h2>
+<h2>8. Deine Rechte</h2>
 <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Wende dich dazu an die oben genannte Adresse.</p>
 <p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>"""
         build_static_page("privacy", "de", "Datenschutzerklärung", b)
@@ -487,18 +554,22 @@ def build_privacy(apps, lang):
 <h2>1. Controller</h2>
 <p>{contact_block('en')}<br>Phone: {e(s['phone_intl'])}</p>
 <h2>2. In short</h2>
-<p>This website uses no cookies, no tracking, no analytics and no fonts or content embedded from third parties. Personal data is only processed when pages are delivered (server log files) and when you send us an email.</p>
+<p>This website uses no cookies, no tracking, no analytics and no fonts or content embedded from third parties. Personal data is only processed when pages are delivered (server log files) and when you send us an email, e.g. to sign up as a beta tester.</p>
 <h2>3. Hosting and server log files</h2>
 <p>This website is served via GitHub Pages, a service of GitHub B.V. (Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands) and GitHub, Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). When you visit, GitHub processes technically necessary data, in particular your IP address, date and time of access, the page requested and browser and system information, in order to deliver the website and protect it against abuse.</p>
 <p>The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is the secure and reliable provision of this website. Data may be transferred to the USA. According to GitHub, such transfers rely on the EU-US Data Privacy Framework and the EU Commission's Standard Contractual Clauses. More information: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
 <h2>4. Contact by email</h2>
 <p>If you email us, we process your details (email address, name, content of your message) to answer your request. The legal basis is Art. 6(1)(b) GDPR where your request relates to a contract or its preparation, otherwise Art. 6(1)(f) GDPR. We delete the data once it is no longer needed and no statutory retention obligations apply.</p>
-<h2>5. Links to the App Store</h2>
+<h2 id="beta">5. Beta tester sign-up</h2>
+<p>If you sign up as a beta tester by email, we process your email address, first name, the app you want to test and your device. We use this to invite you to the test via TestFlight, to communicate with you about the test and to give you the finished app after release. The legal basis is Art. 6(1)(b) GDPR (your participation in the test at your request).</p>
+<p>For the invitation we pass your email address and first name to Apple (TestFlight, a service of Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Ireland). During the test, under Apple's terms, TestFlight provides us with information such as crash reports, device type, system version, and your feedback and screenshots when you send them. Processing by Apple is subject to Apple's privacy policy.</p>
+<p>We delete your details once the test has ended and you have received the finished app, or earlier if you ask us to. You can stop taking part at any time, e.g. by emailing {s['email']} or by removing the beta app in TestFlight.</p>
+<h2>6. Links to the App Store</h2>
 <p>Links to the App Store lead to services of Apple Inc. and Apple Distribution International Ltd. Data is only transferred to Apple once you click such a link. Purchases and downloads in the App Store are subject to Apple's privacy policy.</p>
-<h2>6. Our apps</h2>
+<h2>7. Our apps</h2>
 <p>Each app has its own privacy policy:</p>
 <ul>{applinks}</ul>
-<h2>7. Your rights</h2>
+<h2>8. Your rights</h2>
 <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on Art. 6(1)(f) GDPR (Art. 21). Please contact us at the address above.</p>
 <p>You may also lodge a complaint with a data protection supervisory authority. The authority responsible for us is the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 18, 91522 Ansbach, Germany.</p>"""
         build_static_page("privacy", "en", "Privacy Policy", b)
