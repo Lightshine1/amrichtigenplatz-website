@@ -1,0 +1,43 @@
+{
+  "slug": "chord-sheet-center",
+  "name": "Chord Sheet Center",
+  "category": "music",
+  "platforms": [
+    "ipad",
+    "iphone",
+    "mac"
+  ],
+  "appstore_url": null,
+  "price": null,
+  "order": 9,
+  "privacy_updated": {
+    "de": "Dezember 2026",
+    "en": "December 2026"
+  },
+  "de": {
+    "subtitle": "Chordsheets umwandeln, sammeln, live spielen",
+    "promo": "Aus PDF, Scan oder Foto wird ein sauberes ChordPro-Lied. Alle Lieder in einer Bibliothek, Sets für Gottesdienst und Konzert – und live auf iPad, iPhone und Mac spielen: transponieren, Kapo, Metronom, Pad-Klang und Beamer für den Liedtext."
+  },
+  "en": {
+    "subtitle": "Convert, collect and play chord sheets live",
+    "promo": "A PDF, scan or photo becomes a clean ChordPro song. All songs in one library, sets for church services and gigs – and play them live on iPad, iPhone and Mac: transpose, capo, metronome, pad sound and a projector output for the lyrics."
+  },
+  "screenshots": {
+    "mac": [
+      "ipad-1-lied",
+      "ipad-2-set",
+      "ipad-3-schnellzugriff"
+    ],
+    "iphone": [
+      "iphone-1-lied",
+      "iphone-2-songs",
+      "iphone-3-set"
+    ]
+  },
+  "screens_label": {
+    "mac": {
+      "de": "Auf dem iPad",
+      "en": "On iPad"
+    }
+  }
+}
