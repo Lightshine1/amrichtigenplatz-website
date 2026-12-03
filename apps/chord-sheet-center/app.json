@@ -24,9 +24,12 @@
   },
   "screenshots": {
     "mac": [
-      "ipad-1-lied",
-      "ipad-2-set",
-      "ipad-3-schnellzugriff"
+      "feature-1-foto",
+      "feature-2-transponieren",
+      "feature-3-formatierung",
+      "feature-4-beamer",
+      "feature-5-band",
+      "feature-6-import"
     ],
     "iphone": [
       "iphone-1-lied",
@@ -36,8 +39,8 @@
   },
   "screens_label": {
     "mac": {
-      "de": "Auf dem iPad",
-      "en": "On iPad"
+      "de": "Funktionen auf einen Blick",
+      "en": "Features at a glance"
     }
   }
 }
