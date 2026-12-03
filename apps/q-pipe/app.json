@@ -4,6 +4,7 @@
   "category": "productivity",
   "platforms": ["mac", "iphone", "ipad"],
   "appstore_url": null,
+  "testflight_url": "https://testflight.apple.com/join/dRrEs5f4",
   "price": {
     "de": "30 Tage kostenlos testen, dann einmalig: Mac 29,99 € (inkl. iPad und iPhone), iPad 9,99 € (inkl. iPhone), iPhone 4,99 €",
     "en": "Free 30-day trial, then a one-time purchase: Mac €29.99 (includes iPad and iPhone), iPad €9.99 (includes iPhone), iPhone €4.99"
