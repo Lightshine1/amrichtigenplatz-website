@@ -25,12 +25,12 @@
     "url": "https://github.com/Lightshine1/amrichtigenplatz-website/releases/download/battery-limit-1.3/BatteryLimit-1.3.dmg"
   },
   "de": {
-    "subtitle": "Ladelimit für den MacBook-Akku",
-    "promo": "Wer den Akku nur bis 80 oder 90 % lädt, hat länger etwas von ihm. Battery Limit stellt das Ladelimit mit einem Klick in der Menüleiste ein und zeigt den Akkustand gut lesbar direkt im Symbol."
+    "subtitle": "Ladelimit & Stromfresser finden",
+    "promo": "Ladelimit mit einem Klick in der Menüleiste, Akkustand direkt im Symbol – und eine Liste der Apps, die am meisten Strom brauchen. Stromfresser lassen sich gleich beenden."
   },
   "en": {
-    "subtitle": "Charge limit for your MacBook battery",
-    "promo": "Charging only to 80 or 90 % helps your battery last longer. Battery Limit sets the charge limit with one click in the menu bar and shows the battery level clearly inside its icon."
+    "subtitle": "Charge limit & energy hogs",
+    "promo": "Set the charge limit with one click in the menu bar, see the battery level inside the icon – and find the apps that use the most energy. Quit energy hogs right there."
   },
   "screenshots": {
     "mac": [
