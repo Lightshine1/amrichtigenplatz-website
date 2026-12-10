@@ -3,7 +3,7 @@
   "name": "Q-Pipe",
   "category": "productivity",
   "platforms": ["mac", "iphone", "ipad"],
-  "appstore_url": null,
+  "appstore_url": "https://apps.apple.com/app/q-pipe/id6841054411",
   "testflight_url": "https://testflight.apple.com/join/dRrEs5f4",
   "price": {
     "de": "30 Tage kostenlos testen, dann einmalig: Mac 29,99 € (inkl. iPad und iPhone), iPad 9,99 € (inkl. iPhone), iPhone 4,99 €",
