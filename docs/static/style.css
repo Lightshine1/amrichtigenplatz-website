@@ -138,5 +138,17 @@ h2 { font-size: 1.5rem; margin: 2.2rem 0 1rem; }
 .beta ol { padding-left: 1.3rem; margin: .4rem 0 1rem; }
 .beta li { margin: .25rem 0; }
 .beta .dl-note a { color: inherit; }
+.lic { display: grid; gap: .7rem; max-width: 34rem; margin: .5rem 0 .3rem; }
+.lic label { display: grid; gap: .25rem; font-size: .95rem; color: var(--muted); }
+.lic input:not([type=checkbox]) { font: inherit; color: var(--text); padding: .55rem .7rem; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+.lic-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.lic .lic-ok { display: flex; gap: .5rem; align-items: flex-start; font-size: .9rem; }
+.lic .lic-ok input { margin-top: .25rem; }
+.lic .lic-ok a { color: var(--link); }
+.lic-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lic p { margin: 0; }
+.lic-msg.ok { color: var(--text); font-weight: 600; }
+.lic-msg.bad { color: #c0392b; }
+@media (max-width: 520px) { .lic-row { grid-template-columns: 1fr; } }
 #apps .grid { margin-bottom: 24px; }
 #apps .grid:last-child { margin-bottom: 56px; }

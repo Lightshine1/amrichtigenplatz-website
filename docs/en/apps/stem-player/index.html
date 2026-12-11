@@ -34,16 +34,39 @@
       <h1>Stem Player</h1>
       <p class="subtitle">Split songs into stems and practise</p>
       <p class="lead">Stem Player splits any song into vocals and instruments right on your Mac. Turn down the part you play, change key and tempo, loop sections – and your whole team practises along on their phones.</p>
-      <div class="btns"><span class="soon">Coming soon</span><a class="btn" href="../../../en/apps/stem-player/#beta">Become a beta tester</a></div>
+      <div class="btns"><a class="btn" href="https://github.com/Lightshine1/amrichtigenplatz-website/releases/download/stem-player-1.0-beta2/StemPlayer-1.0-beta2.dmg" download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download beta for free</a></div><p class="dl-note">Version 1.0 Beta 2 · 609.3 MB · Mac with Apple silicon, macOS 26 or later</p>
     </div>
   </div>
 </section>
 <section class="wrap">
   <div class="beta" id="beta">
-    <h2>Become a beta tester</h2>
-    <p>Stem Player is almost ready. Try the beta now and help make it better with your feedback.</p>
-    <ol><li>Send us a short email with your first name and your device (Mac).</li><li>We&#x27;ll send you a download link for the beta.</li><li>Open the app, drop in your songs – and send us your feedback by email.</li></ol>
-    <p><a class="btn" href="mailto:apps@amrichtigenplatz.de?subject=Beta%20test%3A%20Stem%20Player&amp;body=Hello%2C%0A%0AI%27d%20like%20to%20test%20the%20app%20before%20release.%0A%0AFirst%20name%3A%20%0AApp%3A%20Stem%20Player%0ADevice%20%28Mac%29%3A%20%0A">Sign up by email</a></p>
+    <h2>Beta version for testing</h2>
+    <p>Stem Player is almost ready. You can download the beta version for free and try it now. Help us make it better with your feedback. As a thank-you, you&#x27;ll get the finished app for free.</p>
+    <ol><li>Download the beta, open it and drag Stem Player into your Applications folder.</li><li>On first launch the app asks for your personal activation code. Request it below – it&#x27;s free and comes by email.</li><li>Bugs, ideas and praise are welcome any time at the same address. The beta runs until 31 March 2027.</li></ol>
+    <form class="lic" action="https://lizenz.amrichtigenplatz.de/anfordern.php" method="post" data-busy="Sending …" data-err="That didn&#x27;t work. Please email us at apps@amrichtigenplatz.de.">
+      <input type="hidden" name="lang" value="en">
+      <div class="lic-row"><label>First name<input name="vorname" required maxlength="40" autocomplete="given-name"></label>
+      <label>Last name<input name="nachname" required maxlength="40" autocomplete="family-name"></label></div>
+      <label>Email address<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label class="lic-hp" aria-hidden="true">Homepage<input name="homepage" tabindex="-1" autocomplete="off"></label>
+      <label class="lic-ok"><input type="checkbox" name="zustimmung" value="1" required> <span>I agree that my name and email address are processed to create and send the code (<a href="../../../en/privacy/#lizenz">privacy</a>).</span></label>
+      <p><button class="btn" type="submit">Request activation code</button></p>
+      <p class="lic-msg" role="status" aria-live="polite"></p>
+    </form>
+    <script>
+    document.querySelectorAll('form.lic').forEach(function (fm) {
+      fm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var b = fm.querySelector('button'), m = fm.querySelector('.lic-msg'), t = b.textContent;
+        b.disabled = true; b.textContent = fm.dataset.busy; m.textContent = ''; m.className = 'lic-msg';
+        fetch(fm.action, {method: 'POST', body: new FormData(fm), headers: {'Accept': 'application/json'}})
+          .then(function (r) { return r.json(); })
+          .then(function (j) { m.textContent = j.msg; m.classList.add(j.ok ? 'ok' : 'bad'); if (j.ok) fm.reset(); })
+          .catch(function () { m.textContent = fm.dataset.err; m.classList.add('bad'); })
+          .finally(function () { b.disabled = false; b.textContent = t; });
+      });
+    });
+    </script>
     <p class="dl-note">apps@amrichtigenplatz.de · <a href="../../../en/privacy/#beta">Privacy information</a></p>
   </div>
 </section>
@@ -91,12 +114,12 @@
 <li>The beta is in German – the finished app will be available in several languages, including English</li>
 </ul>
 <h3>Beta</h3>
-<p>Stem Player is in beta. Would you like to try it early? Sign up as a beta tester.</p>
+<p>Stem Player is in beta. You can download it for free and try it now – we look forward to your feedback.</p>
     </article>
     <aside class="facts">
       <div class="facts-row"><span>Available for</span><span>Mac</span></div>
       
-      
+      <div class="facts-row"><span>Version</span><span>1.0 Beta 2</span></div><div class="facts-row"><span>Requirements</span><span>Mac with Apple silicon, macOS 26 or later</span></div>
       <div class="facts-row"><span>Help & contact</span><span><a href="../../../en/support/">Support</a></span></div>
       <div class="facts-row"><span>Privacy</span><span><a href="../../../en/apps/stem-player/privacy/">App privacy policy</a></span></div>
     </aside>

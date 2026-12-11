@@ -250,7 +250,8 @@ def store_button(a, lang, R):
     btns = []
     dl = a.get("download")
     if dl:
-        size = (a["dir"] / dl["file"]).stat().st_size / 1e6
+        f = a["dir"] / dl["file"]  # große Dateien liegen nur im GitHub-Release: dann "size_mb" angeben
+        size = f.stat().st_size / 1e6 if f.exists() else dl["size_mb"]
         size_s = (f"{size:.1f} MB".replace(".", ",") if lang == "de" else f"{size:.1f} MB")
         note = t["download_note"].format(v=e(dl["version"]), size=size_s, req=e(dl["requires"][lang]))
         href = dl.get("url") or R("downloads/" + dl["file"])  # url = GitHub-Release (zählt Downloads, ohne Cookies)
@@ -300,17 +301,65 @@ def beta_mailto(a, lang):
     body = t["beta_body"].format(app=nm(a, lang), dev=devices(a, lang))
     return f"mailto:{SITE['email']}?subject={quote(subj)}&body={quote(body)}"
 
+LF = {
+  "de": {"first": "Vorname", "last": "Nachname", "mail": "E-Mail-Adresse", "send": "Freischaltcode anfordern",
+         "consent": "Ich bin einverstanden, dass mein Name und meine E-Mail-Adresse zum Erstellen und Zusenden des Codes verarbeitet werden ({link}).",
+         "link": "Datenschutz", "busy": "Wird gesendet …", "err": "Das hat nicht geklappt. Bitte schreib uns an {mail}."},
+  "en": {"first": "First name", "last": "Last name", "mail": "Email address", "send": "Request activation code",
+         "consent": "I agree that my name and email address are processed to create and send the code ({link}).",
+         "link": "privacy", "busy": "Sending …", "err": "That didn't work. Please email us at {mail}."},
+}
+
+def license_form(a, lang, R):
+    """Formular für den Freischaltcode (Lizenzserver auf eigenem Webspace, siehe StemPlayer/Lizenzserver)."""
+    f = LF[lang]; url = e(a["license_form"])
+    link = f'<a href="{R(PATHS["privacy"][lang])}#lizenz">{f["link"]}</a>'
+    err = e(f["err"].format(mail=SITE["email"]))
+    return f"""<form class="lic" action="{url}" method="post" data-busy="{e(f['busy'])}" data-err="{err}">
+      <input type="hidden" name="lang" value="{lang}">
+      <div class="lic-row"><label>{f['first']}<input name="vorname" required maxlength="40" autocomplete="given-name"></label>
+      <label>{f['last']}<input name="nachname" required maxlength="40" autocomplete="family-name"></label></div>
+      <label>{f['mail']}<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label class="lic-hp" aria-hidden="true">Homepage<input name="homepage" tabindex="-1" autocomplete="off"></label>
+      <label class="lic-ok"><input type="checkbox" name="zustimmung" value="1" required> <span>{f['consent'].format(link=link)}</span></label>
+      <p><button class="btn" type="submit">{f['send']}</button></p>
+      <p class="lic-msg" role="status" aria-live="polite"></p>
+    </form>
+    <script>
+    document.querySelectorAll('form.lic').forEach(function (fm) {{
+      fm.addEventListener('submit', function (ev) {{
+        ev.preventDefault();
+        var b = fm.querySelector('button'), m = fm.querySelector('.lic-msg'), t = b.textContent;
+        b.disabled = true; b.textContent = fm.dataset.busy; m.textContent = ''; m.className = 'lic-msg';
+        fetch(fm.action, {{method: 'POST', body: new FormData(fm), headers: {{'Accept': 'application/json'}}}})
+          .then(function (r) {{ return r.json(); }})
+          .then(function (j) {{ m.textContent = j.msg; m.classList.add(j.ok ? 'ok' : 'bad'); if (j.ok) fm.reset(); }})
+          .catch(function () {{ m.textContent = fm.dataset.err; m.classList.add('bad'); }})
+          .finally(function () {{ b.disabled = false; b.textContent = t; }});
+      }});
+    }});
+    </script>"""
+
+# Datenschutz-Absatz zum Formular „Freischaltcode anfordern“ (nur wenn eine App license_form nutzt)
+LIZ = {
+  "de": """<p id="lizenz"><strong>Freischaltcode per Formular (Stem Player):</strong> Wenn du auf der Seite von Stem Player einen Freischaltcode anforderst, verarbeiten wir deinen Vor- und Nachnamen und deine E-Mail-Adresse. Wir erzeugen daraus deinen persönlichen Code (er enthält Name und E-Mail-Adresse), schicken ihn dir per E-Mail und speichern Name, E-Mail-Adresse und Code, um dir den Code bei Bedarf erneut zu senden und mit dir über den Test zu kommunizieren. Zum Schutz vor Missbrauch speichern wir außerdem für höchstens 24 Stunden einen nicht umkehrbar verschlüsselten Wert (Hash) deiner IP-Adresse. Das Formular wird an unseren Webspace bei der ALL-INKL.COM – Neue Medien Münnich, Hauptstraße 68, 02742 Friedersdorf, übermittelt, der die Daten in unserem Auftrag verarbeitet und die E-Mail versendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Zusendung des Codes auf deine Anfrage), für den Missbrauchsschutz Art. 6 Abs. 1 lit. f DSGVO.</p>
+""",
+  "en": """<p id="lizenz"><strong>Activation code via form (Stem Player):</strong> If you request an activation code on the Stem Player page, we process your first and last name and your email address. We use them to create your personal code (it contains your name and email address), send it to you by email and store name, email address and code so we can resend the code if needed and communicate with you about the test. To protect against abuse we also store a non-reversible hash of your IP address for at most 24 hours. The form is sent to our web space at ALL-INKL.COM – Neue Medien Münnich, Hauptstraße 68, 02742 Friedersdorf, Germany, which processes the data on our behalf and sends the email. The legal basis is Art. 6(1)(b) GDPR (sending the code at your request) and, for abuse protection, Art. 6(1)(f) GDPR.</p>
+""",
+}
+
 def beta_box(a, lang, R):
     t = T[lang]
     if beta_download(a):
-        steps = "".join(f"<li>{e(x)}</li>" for x in t["beta_dl_steps"])
+        # eigene Schritte/Knopftext pro App möglich (z. B. Freischaltcode bei Stem Player)
+        steps = "".join(f"<li>{e(x)}</li>" for x in a.get("beta_dl_steps", {}).get(lang, t["beta_dl_steps"]))
         return f"""
 <section class="wrap">
   <div class="beta" id="beta">
     <h2>{t['beta_dl_title']}</h2>
     <p>{e(t['beta_dl_text'].format(app=nm(a, lang)))}</p>
     <ol>{steps}</ol>
-    <p><a class="btn" href="{e(beta_mailto(a, lang))}">{t['beta_mail']}</a></p>
+    {license_form(a, lang, R) if a.get("license_form") else f'<p><a class="btn" href="{e(beta_mailto(a, lang))}">{e(a.get("beta_mail_label", {}).get(lang, t["beta_mail"]))}</a></p>'}
     <p class="dl-note">{e(SITE['email'])} · <a href="{R(PATHS['privacy'][lang])}#beta">{t['beta_privacy']}</a></p>
   </div>
 </section>"""
@@ -564,6 +613,7 @@ def build_imprint(lang):
         build_static_page("imprint", "en", "Legal notice", b)
 
 def build_privacy(apps, lang):
+    lizform = any(a.get("license_form") for a in apps)
     s = SITE
     path = PATHS["privacy"][lang]; R = lambda p: rel(path, p)
     applinks = "".join(f'<li><a href="{R(app_privacy_path(a["slug"], lang))}">{e(nm(a, lang))}</a></li>' for a in apps)
@@ -582,7 +632,7 @@ def build_privacy(apps, lang):
 <p>Wenn du dich per E-Mail als Beta-Tester meldest, verarbeiten wir deine E-Mail-Adresse, deinen Vornamen, die gewünschte App und dein Gerät. Wir nutzen diese Angaben, um dich über TestFlight zum Test einzuladen, mit dir über den Test zu kommunizieren und dir nach der Veröffentlichung die fertige App zukommen zu lassen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (deine Teilnahme am Test auf deine Anfrage hin).</p>
 <p>Für die Einladung geben wir deine E-Mail-Adresse und deinen Vornamen an Apple weiter (TestFlight, ein Dienst der Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irland). Während des Tests übermittelt TestFlight uns nach den Bedingungen von Apple Informationen wie Absturzberichte, Gerätetyp, Systemversion sowie dein Feedback und deine Screenshots, wenn du sie absendest. Für die Verarbeitung durch Apple gilt die Datenschutzerklärung von Apple.</p>
 <p>Bei Mac-Apps, die wir als Beta-Version direkt über diese Website zum Download anbieten, entfällt die Weitergabe an Apple; dein Feedback erhalten wir dann nur, wenn du es uns per E-Mail schickst.</p>
-<p>Wir löschen deine Angaben, wenn der Test beendet ist und du die fertige App erhalten hast, oder früher, wenn du uns darum bittest. Du kannst die Teilnahme jederzeit beenden, z. B. per E-Mail an {s['email']} oder indem du die Beta-App in TestFlight entfernst.</p>
+{LIZ["de"] if lizform else ""}<p>Wir löschen deine Angaben, wenn der Test beendet ist und du die fertige App erhalten hast, oder früher, wenn du uns darum bittest. Du kannst die Teilnahme jederzeit beenden, z. B. per E-Mail an {s['email']} oder indem du die Beta-App in TestFlight entfernst.</p>
 <h2>6. Links zum App Store</h2>
 <p>Links zum App Store führen zu Angeboten der Apple Inc. bzw. Apple Distribution International Ltd. Erst wenn du einen solchen Link anklickst, werden Daten an Apple übermittelt. Für Käufe und Downloads im App Store gilt die Datenschutzerklärung von Apple.</p>
 <h2>7. Unsere Apps</h2>
@@ -607,7 +657,7 @@ def build_privacy(apps, lang):
 <p>If you sign up as a beta tester by email, we process your email address, first name, the app you want to test and your device. We use this to invite you to the test via TestFlight, to communicate with you about the test and to give you the finished app after release. The legal basis is Art. 6(1)(b) GDPR (your participation in the test at your request).</p>
 <p>For the invitation we pass your email address and first name to Apple (TestFlight, a service of Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Ireland). During the test, under Apple's terms, TestFlight provides us with information such as crash reports, device type, system version, and your feedback and screenshots when you send them. Processing by Apple is subject to Apple's privacy policy.</p>
 <p>For Mac apps that we offer as a beta download directly on this website, nothing is passed to Apple; we only receive your feedback if you email it to us.</p>
-<p>We delete your details once the test has ended and you have received the finished app, or earlier if you ask us to. You can stop taking part at any time, e.g. by emailing {s['email']} or by removing the beta app in TestFlight.</p>
+{LIZ["en"] if lizform else ""}<p>We delete your details once the test has ended and you have received the finished app, or earlier if you ask us to. You can stop taking part at any time, e.g. by emailing {s['email']} or by removing the beta app in TestFlight.</p>
 <h2>6. Links to the App Store</h2>
 <p>Links to the App Store lead to services of Apple Inc. and Apple Distribution International Ltd. Data is only transferred to Apple once you click such a link. Purchases and downloads in the App Store are subject to Apple's privacy policy.</p>
 <h2>7. Our apps</h2>
@@ -673,7 +723,7 @@ def main():
         d = a["dir"]; slug = a["slug"]; dst = OUT / "assets" / "apps" / slug
         img(d / "icon.png", dst / "icon-256.webp", 256)
         img(d / "icon.png", dst / "icon-512.webp", 512)
-        if a.get("download"):
+        if a.get("download") and (d / a["download"]["file"]).exists():
             (OUT / "downloads").mkdir(exist_ok=True)
             shutil.copy2(d / a["download"]["file"], OUT / "downloads" / a["download"]["file"])
         for lang in LANGS:

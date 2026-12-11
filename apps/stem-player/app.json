@@ -32,11 +32,38 @@
       "iphone-3-lieder"
     ]
   },
-  "beta_direct": true,
   "screens_label": {
     "iphone": {
       "de": "Team-Web-App am Handy",
       "en": "Team web app on the phone"
     }
-  }
+  },
+  "beta": true,
+  "download": {
+    "file": "StemPlayer-1.0-beta2.dmg",
+    "version": "1.0 Beta 2",
+    "size_mb": 609.3,
+    "requires": {
+      "de": "Mac mit Apple-Chip, macOS 26 oder neuer",
+      "en": "Mac with Apple silicon, macOS 26 or later"
+    },
+    "url": "https://github.com/Lightshine1/amrichtigenplatz-website/releases/download/stem-player-1.0-beta2/StemPlayer-1.0-beta2.dmg"
+  },
+  "beta_dl_steps": {
+    "de": [
+      "Beta-Version laden, öffnen und Stem Player in den Programme-Ordner ziehen.",
+      "Beim ersten Start fragt die App nach deinem persönlichen Freischaltcode. Fordere ihn hier unten an – du bekommst ihn kostenlos per E-Mail.",
+      "Fehler, Ideen und Lob gern jederzeit an dieselbe Adresse. Die Beta läuft bis 31. März 2027."
+    ],
+    "en": [
+      "Download the beta, open it and drag Stem Player into your Applications folder.",
+      "On first launch the app asks for your personal activation code. Request it below – it's free and comes by email.",
+      "Bugs, ideas and praise are welcome any time at the same address. The beta runs until 31 March 2027."
+    ]
+  },
+  "beta_mail_label": {
+    "de": "Freischaltcode anfordern",
+    "en": "Request activation code"
+  },
+  "license_form": "https://lizenz.amrichtigenplatz.de/anfordern.php"
 }
