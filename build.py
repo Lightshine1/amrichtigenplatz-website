@@ -47,6 +47,8 @@ T = {
   "download_note": "Version {v} · {size} · {req}",
   "version": "Version",
   "requires": "Voraussetzung",
+  "extra_note": "{label}: Version {v} · {size} · {req}",
+  "extra_privacy": "Hinweise zum Datenschutz",
   "cat": {"productivity": "Produktivität", "music": "Musik", "church": "Gemeinden & Vereine"},
   "soon": "Coming soon",
   "beta_btn": "Beta-Tester werden",
@@ -67,7 +69,7 @@ T = {
   "beta_dl_title": "Beta-Version zum Testen",
   "beta_dl_text": "{app} ist fast fertig. Du kannst die Beta-Version schon jetzt kostenlos laden und ausprobieren. Hilf uns mit deinem Feedback, sie besser zu machen. Als Dankeschön bekommst du die fertige App kostenlos.",
   "beta_dl_steps": ["Beta-Version laden und installieren.", "Schreib uns eine kurze E-Mail mit deinem Vornamen und der App – so wissen wir, dass du mittestest, und können dir die fertige App schicken.", "Fehler, Ideen und Lob gern jederzeit an dieselbe Adresse."],
-  "plat": {"mac": "Mac", "iphone": "iPhone", "ipad": "iPad"},
+  "plat": {"mac": "Mac", "iphone": "iPhone", "ipad": "iPad", "android": "Android"},
   "updated": "Stand",
   "other_lang": "English", "lang_label": "Sprache",
  },
@@ -95,6 +97,8 @@ T = {
   "download_note": "Version {v} · {size} · {req}",
   "version": "Version",
   "requires": "Requirements",
+  "extra_note": "{label}: version {v} · {size} · {req}",
+  "extra_privacy": "Privacy notes",
   "cat": {"productivity": "Productivity", "music": "Music", "church": "Churches & clubs"},
   "soon": "Coming soon",
   "beta_btn": "Become a beta tester",
@@ -115,7 +119,7 @@ T = {
   "beta_dl_title": "Beta version for testing",
   "beta_dl_text": "{app} is almost ready. You can download the beta version for free and try it now. Help us make it better with your feedback. As a thank-you, you'll get the finished app for free.",
   "beta_dl_steps": ["Download and install the beta version.", "Send us a short email with your first name and the app – so we know you're testing and can send you the finished app.", "Bugs, ideas and praise are welcome any time at the same address."],
-  "plat": {"mac": "Mac", "iphone": "iPhone", "ipad": "iPad"},
+  "plat": {"mac": "Mac", "iphone": "iPhone", "ipad": "iPad", "android": "Android"},
   "updated": "Last updated",
   "other_lang": "Deutsch", "lang_label": "Language",
  },
@@ -258,6 +262,11 @@ def store_button(a, lang, R):
         btns.append(f'<a class="btn" href="{e(href)}" download>{DOWNLOAD_SVG}{t["beta_download"] if beta_download(a) else t["download"]}</a>')
     if a.get("appstore_url"):
         btns.append(f'<a class="btn" href="{e(a["appstore_url"])}">{APPLE_SVG}{t["appstore"]}</a>')
+    # weitere Direkt-Downloads (z. B. Android-APK), jeweils mit Anleitung weiter unten (#<id>)
+    extra_notes = []
+    for x in a.get("extra_downloads", []):
+        btns.append(f'<a class="btn btn-alt" href="{R(app_path(a["slug"], lang))}#{e(x["id"])}">{DOWNLOAD_SVG}{e(x["label"][lang])}</a>')
+        extra_notes.append(t["extra_note"].format(label=e(x["label"][lang]), v=e(x["version"]), size=size_text(a, x, lang), req=e(x["requires"][lang])))
     if not btns:
         if beta_open(a):
             href = e(a["testflight_url"]) if a.get("testflight_url") else f'{R(app_path(a["slug"], lang))}#beta'
@@ -267,6 +276,37 @@ def store_button(a, lang, R):
     out = '<div class="btns">' + "".join(btns) + "</div>"
     if dl:
         out += f'<p class="dl-note">{note}</p>'
+    for n in extra_notes:
+        out += f'<p class="dl-note">{n}</p>'
+    return out
+
+def size_text(a, dl, lang):
+    """Dateigröße: aus der Datei im App-Ordner, sonst "size_mb" (Datei liegt nur im GitHub-Release)."""
+    f = a["dir"] / dl["file"]
+    size = f.stat().st_size / 1e6 if f.exists() else dl["size_mb"]
+    return f"{size:.1f} MB".replace(".", ",") if lang == "de" else f"{size:.1f} MB"
+
+def extra_boxes(a, lang, R):
+    """Kasten je Zusatz-Download ("extra_downloads" in app.json): Knopf, kurze Installationsanleitung, Hinweis."""
+    t = T[lang]
+    out = ""
+    for x in a.get("extra_downloads", []):
+        href = x.get("url") or R("downloads/" + x["file"])
+        steps = "".join(f"<li>{e(s)}</li>" for s in x.get("steps", {}).get(lang, []))
+        text = f'<p>{e(x["text"][lang])}</p>' if x.get("text") else ""
+        note = f'<p class="dl-note">{e(x["note"][lang])}</p>' if x.get("note") else ""
+        out += f"""
+<section class="wrap">
+  <div class="beta extra" id="{e(x['id'])}">
+    <h2>{e(x['title'][lang])}</h2>
+    {text}
+    <ol>{steps}</ol>
+    <p><a class="btn" href="{e(href)}" download>{DOWNLOAD_SVG}{e(x['button'][lang])}</a></p>
+    <p class="dl-note">{t['extra_note'].format(label=e(x['label'][lang]), v=e(x['version']), size=size_text(a, x, lang), req=e(x['requires'][lang]))}</p>
+    {note}
+    <p class="dl-note"><a href="{R(app_privacy_path(a['slug'], lang))}">{t['extra_privacy']}</a></p>
+  </div>
+</section>"""
     return out
 
 DOWNLOAD_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>'
@@ -495,6 +535,8 @@ def build_app(a, lang):
     dl = a.get("download")
     dl_facts = (f'<div class="facts-row"><span>{t["version"]}</span><span>{e(dl["version"])}</span></div>'
                 f'<div class="facts-row"><span>{t["requires"]}</span><span>{e(dl["requires"][lang])}</span></div>') if dl else ""
+    for x in a.get("extra_downloads", []):
+        dl_facts += f'<div class="facts-row"><span>{e(x["label"][lang])}</span><span>{e(x["version"])} · {e(x["requires"][lang])}</span></div>'
     body = f"""
 <section class="app-hero">
   <div class="wrap app-hero-in">
@@ -507,7 +549,7 @@ def build_app(a, lang):
       {store_button(a, lang, R)}
     </div>
   </div>
-</section>{beta_box(a, lang, R) if (beta_open(a) or beta_download(a)) else ""}
+</section>{beta_box(a, lang, R) if (beta_open(a) or beta_download(a)) else ""}{extra_boxes(a, lang, R)}
 <section class="wrap">
   {shots}
   <div class="cols">
@@ -676,6 +718,10 @@ def build_download_stats(apps):
     repo = SITE.get("github_repo", "Lightshine1/amrichtigenplatz-website")
     names = {a["download"]["url"].split("/releases/download/")[1].split("/")[0].rsplit("-", 1)[0]: a["name"]
              for a in apps if a.get("download", {}).get("url")}
+    for a in apps:
+        for x in a.get("extra_downloads", []):
+            if x.get("url"):
+                names[x["url"].split("/releases/download/")[1].split("/")[0].rsplit("-", 1)[0]] = f'{a["name"]} ({x["label"]["de"]})'
     page = f"""<!doctype html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Downloads – intern</title>
@@ -726,6 +772,10 @@ def main():
         if a.get("download") and (d / a["download"]["file"]).exists():
             (OUT / "downloads").mkdir(exist_ok=True)
             shutil.copy2(d / a["download"]["file"], OUT / "downloads" / a["download"]["file"])
+        for x in a.get("extra_downloads", []):
+            if not x.get("url") and (d / x["file"]).exists():
+                (OUT / "downloads").mkdir(exist_ok=True)
+                shutil.copy2(d / x["file"], OUT / "downloads" / x["file"])
         for lang in LANGS:
             for kind, names in a.get("screenshots", {}).items():
                 for n in names:
