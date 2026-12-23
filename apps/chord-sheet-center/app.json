@@ -7,8 +7,15 @@
     "iphone",
     "mac"
   ],
-  "appstore_url": null,
-  "price": null,
+  "appstore_url": "https://apps.apple.com/app/chord-sheet-center-chordpro/id6842165408",
+  "store_note": {
+    "de": "Für iPhone und iPad. Die Mac-Version folgt in Kürze. Android: Coming soon.",
+    "en": "For iPhone and iPad. Mac version to follow shortly. Android: coming soon."
+  },
+  "price": {
+    "de": "Kostenlos",
+    "en": "Free"
+  },
   "order": 9,
   "privacy_updated": {
     "de": "Dezember 2026",

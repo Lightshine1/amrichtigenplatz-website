@@ -4,7 +4,14 @@
   "category": "productivity",
   "platforms": ["mac", "iphone", "ipad"],
   "appstore_url": "https://apps.apple.com/app/resize-everything/id6834964703",
-  "price": {"de": "Kostenlos (15 Exporte), Vollversion per In-App-Kauf", "en": "Free (15 exports), full version via in-app purchase"},
+  "price": {
+    "de": "Weihnachtsgeschenk: Vollversion bis 6. Januar 2027 kostenlos, danach einmalig 2,99 € – kein Abo",
+    "en": "Holiday gift: full version free until January 6, 2027, then a one-time €2.99 – no subscription"
+  },
+  "store_note": {
+    "de": "Weihnachtsgeschenk bis 6. Januar: App laden, in der App auf „Vollversion“ tippen und dauerhaft behalten.",
+    "en": "Holiday gift until January 6: get the app, tap “Full Version” inside it and keep it forever."
+  },
   "order": 1,
   "privacy_updated": {"de": "November 2026", "en": "November 2026"},
   "de": {
