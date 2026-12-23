@@ -1,0 +1,119 @@
+{
+  "slug": "stem-session",
+  "aliases": [
+    "stem-player"
+  ],
+  "name": "Stem Session",
+  "category": "music",
+  "platforms": [
+    "mac",
+    "android"
+  ],
+  "appstore_url": null,
+  "price": {
+    "de": "Zurzeit kostenlos – und für dich dauerhaft, wenn du jetzt einen Code holst",
+    "en": "Currently free – and yours for good if you get your code now"
+  },
+  "order": 8,
+  "privacy_updated": {
+    "de": "Dezember 2026",
+    "en": "December 2026"
+  },
+  "de": {
+    "subtitle": "Spuren trennen oder laden, üben und live spielen",
+    "promo": "Stem Session trennt Lieder auf deinem Mac in Spuren oder lädt fertige Einzelspuren. Dreh leiser, was du selbst singst oder spielst, übe in deiner Tonart und deinem Tempo und spiel beim Auftritt fehlende Stimmen als Backing Track ein. Dein ganzes Team macht am Handy mit."
+  },
+  "en": {
+    "subtitle": "Split or import stems, practise and play live",
+    "promo": "Stem Session splits songs into stems on your Mac or imports the ones you already have. Turn down the part you sing or play, practise in your key and at your tempo, and play missing parts as a backing track on stage. Your whole team joins in on their phones."
+  },
+  "screenshots": {
+    "mac": [
+      "macos-1-mischpult",
+      "macos-2-abschnitte",
+      "macos-3-einstellungen"
+    ],
+    "iphone": [
+      "iphone-1-player",
+      "iphone-2-spuren",
+      "iphone-3-lieder"
+    ]
+  },
+  "screens_label": {
+    "iphone": {
+      "de": "Team-Web-App am Handy",
+      "en": "Team web app on the phone"
+    }
+  },
+  "beta": false,
+  "download": {
+    "file": "StemSession-1.0.dmg",
+    "version": "1.0",
+    "size_mb": 540.4,
+    "requires": {
+      "de": "Mac mit Apple-Chip, macOS 26 oder neuer",
+      "en": "Mac with Apple silicon, macOS 26 or later"
+    },
+    "url": "https://github.com/Lightshine1/amrichtigenplatz-website/releases/download/stem-session-1.0/StemSession-1.0.dmg"
+  },
+  "license_form": "https://lizenz.amrichtigenplatz.de/anfordern.php",
+  "extra_downloads": [
+    {
+      "id": "android",
+      "label": {
+        "de": "Android-App (Player)",
+        "en": "Android app (player)"
+      },
+      "title": {
+        "de": "Stem Session Player für Android",
+        "en": "Stem Session Player for Android"
+      },
+      "text": {
+        "de": "Die kostenlose Player-App für dein Team: Lieder vom eigenen Team-Server laden, offline speichern und Spur für Spur üben oder beim Auftritt als Backing Track abspielen. Mit Tonart, Tempo, Klick und Schleife, auch im Hintergrund. Das Trennen der Lieder macht weiterhin die Mac-App.",
+        "en": "The free player app for your team: load songs from your own team server, keep them offline and practise track by track or play them as backing tracks on stage. With key, tempo, click and loops, even in the background. Splitting songs is still done by the Mac app."
+      },
+      "steps": {
+        "de": [
+          "APK-Datei auf dem Android-Gerät laden.",
+          "Beim Öffnen fragt Android, ob die Installation aus dieser Quelle erlaubt ist: in den Einstellungen „Aus dieser Quelle zulassen“ für den Browser bzw. die Dateien-App einschalten und zurückgehen.",
+          "Installieren tippen und Stem Session öffnen.",
+          "Adresse des Team-Servers sowie Benutzer und Passwort eintragen – fertig."
+        ],
+        "en": [
+          "Download the APK file on your Android device.",
+          "When you open it, Android asks whether installs from this source are allowed: turn on “Allow from this source” for your browser or files app in Settings and go back.",
+          "Tap Install and open Stem Session.",
+          "Enter your team server's address, user name and password – done."
+        ]
+      },
+      "button": {
+        "de": "Android-App laden",
+        "en": "Download Android app"
+      },
+      "file": "StemSession-Android-1.0.apk",
+      "version": "1.0",
+      "size_mb": 2.0,
+      "requires": {
+        "de": "Android 8.0 oder neuer",
+        "en": "Android 8.0 or later"
+      },
+      "url": "https://github.com/Lightshine1/amrichtigenplatz-website/releases/download/stem-session-android-1.0/StemSession-Android-1.0.apk"
+    }
+  ],
+  "license_text": {
+    "de": "Wer jetzt einen Code holt, behält die Mac-App dauerhaft kostenlos. Zum Freischalten brauchst du nur deinen persönlichen Code – er kommt sofort per E-Mail.",
+    "en": "Get your code now and the Mac app stays free for you. All you need is your personal activation code – it arrives by email right away."
+  },
+  "license_steps": {
+    "de": [
+      "Stem Session laden, öffnen und in den Programme-Ordner ziehen.",
+      "Hier unten Name und E-Mail eintragen – dein kostenloser Freischaltcode kommt per E-Mail.",
+      "Code beim ersten Start einfügen und „Freischalten“ klicken."
+    ],
+    "en": [
+      "Download Stem Session, open it and drag it into your Applications folder.",
+      "Enter your name and email below – your free activation code arrives by email.",
+      "Paste the code on first launch and click “Activate”."
+    ]
+  }
+}

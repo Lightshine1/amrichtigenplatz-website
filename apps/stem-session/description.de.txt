@@ -1,0 +1,48 @@
+Stem Session ist für Musikerinnen und Musiker, Lobpreisteams und Bands, die Lieder gezielt üben oder beim Auftritt Backing Tracks einspielen wollen. Am Mac zerlegst du ein Lied in seine einzelnen Spuren oder lädst fertige Spuren, die du schon hast. Du hörst genau das, was du brauchst – und drehst leiser, was du selbst spielst oder singst.
+
+## Lieder in Spuren trennen
+• Gesang und Instrumental getrennt
+• Lead-Gesang und Backing-Vocals einzeln
+• Weitere Trennmodelle einbinden, zum Beispiel für Schlagzeug, Bass, Gitarre und Klavier. Viele gibt es kostenlos, die App zeigt Schritt für Schritt, wie es geht
+• Welche Nutzung ein Modell erlaubt, steht auf seiner Seite; viele sind nur für private Zwecke frei
+• Die Trennung läuft komplett auf deinem Mac – keine Cloud, kein Hochladen
+• Warteschlange und Nachtlauf: Lieder einfach hineinziehen, der Mac trennt sie über Nacht
+
+## Fertige Spuren laden
+• Einzelspuren aus eigenen Aufnahmen, deiner Musiksoftware oder gekauften Multitracks als Lied öffnen
+• Dateien oder ganzen Ordner hineinziehen, die App ordnet sie nach ihren Namen zu
+• Mehrere Dateien für dieselbe Spur, etwa zwei Gitarren, werden zusammengemischt
+
+## Üben wie im Proberaum
+• Mischpult mit Lautstärke, Solo und Stumm für jede Spur
+• Tonart in Halbtonschritten ändern, ohne dass sich das Tempo ändert
+• Tempo langsamer oder schneller, ohne dass sich die Tonart ändert
+• Klick und Einzählen im erkannten Takt
+• Tonart und Tempo werden automatisch erkannt
+
+## Live auf der Bühne
+• Fehlt jemand in der Band? Spielt die fehlende Stimme als Backing Track ein, alles andere spielt ihr selbst
+• Lautstärken und Tonart sind pro Lied gespeichert
+• Vom Mac, Handy oder Tablet abspielen, gespeicherte Lieder auch ohne Internet
+• Für Auftritte braucht ihr die nötigen Rechte an den Aufnahmen
+
+ABSCHNITTE
+• Strophe, Refrain und Zwischenspiel werden automatisch erkannt
+• Per Klick zu jedem Abschnitt springen
+• Abschnitt in der Schleife wiederholen, eigene Marken setzen
+
+## Fürs ganze Team
+• Mit einem Klick als Web-App fürs Team veröffentlichen
+• Mitmusiker spielen am Handy oder Tablet mit – im Browser oder mit der kostenlosen Player-App für Android
+• Abspielen, mischen, Klick, Tonart, Tempo und Schleife gibt es am Mac und in der Player-App
+• Lieder für unterwegs offline speichern
+• Passwortgeschützt auf eurem eigenen Webspace
+
+EINFACH ZU BEDIENEN
+• Audiodateien hineinziehen – fertig
+• Lautstärken, Tonart und Ansicht werden pro Lied gemerkt
+• Für Mac mit Apple-Chip
+• Oberfläche in 10 Sprachen: Deutsch, Englisch, Spanisch, Portugiesisch (Brasilien), Französisch, Italienisch, Niederländisch, Japanisch, Koreanisch und Chinesisch (vereinfacht)
+
+PREIS
+Die Mac-App ist zurzeit kostenlos, du brauchst nur einen persönlichen Freischaltcode. Wer ihn jetzt holt, behält die App dauerhaft kostenlos. Für spätere Nutzer soll sie Geld kosten. Die Player-App fürs Handy bleibt kostenlos.

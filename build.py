@@ -177,6 +177,9 @@ def desc_to_html(txt):
         if ul: out.append("</ul>"); ul = False
         if not s:
             continue
+        if s.startswith("## "):  # Zwischenüberschrift mit eigener Groß-/Kleinschreibung
+            out.append(f"<h3>{e(s[3:])}</h3>")
+            continue
         letters = re.sub(r"[^A-Za-zÄÖÜäöü]", "", s)
         if letters and letters.upper() == letters and len(s) < 60:
             out.append(f"<h3>{e(s.capitalize())}</h3>")
@@ -382,16 +385,39 @@ def license_form(a, lang, R):
 
 # Datenschutz-Absatz zum Formular „Freischaltcode anfordern“ (nur wenn eine App license_form nutzt)
 LIZ = {
-  "de": """<p id="lizenz"><strong>Freischaltcode per Formular (Stem Player):</strong> Wenn du auf der Seite von Stem Player einen Freischaltcode anforderst, verarbeiten wir deinen Vor- und Nachnamen und deine E-Mail-Adresse. Wir erzeugen daraus deinen persönlichen Code (er enthält Name und E-Mail-Adresse), schicken ihn dir per E-Mail und speichern Name, E-Mail-Adresse und Code, um dir den Code bei Bedarf erneut zu senden und mit dir über den Test zu kommunizieren. Zum Schutz vor Missbrauch speichern wir außerdem für höchstens 24 Stunden einen nicht umkehrbar verschlüsselten Wert (Hash) deiner IP-Adresse. Das Formular wird an unseren Webspace bei der ALL-INKL.COM – Neue Medien Münnich, Hauptstraße 68, 02742 Friedersdorf, übermittelt, der die Daten in unserem Auftrag verarbeitet und die E-Mail versendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Zusendung des Codes auf deine Anfrage), für den Missbrauchsschutz Art. 6 Abs. 1 lit. f DSGVO.</p>
+  "de": """<p id="lizenz"><strong>Freischaltcode per Formular (Stem Session):</strong> Wenn du auf der Seite von Stem Session einen Freischaltcode anforderst, verarbeiten wir deinen Vor- und Nachnamen und deine E-Mail-Adresse. Wir erzeugen daraus deinen persönlichen Code (er enthält Name und E-Mail-Adresse), schicken ihn dir per E-Mail und speichern Name, E-Mail-Adresse und Code, um dir den Code bei Bedarf erneut zu senden und dich über die App zu informieren. Diese Angaben speichern wir, solange wir die App anbieten, oder bis du uns um Löschung bittest. Zum Schutz vor Missbrauch speichern wir außerdem für höchstens 24 Stunden einen nicht umkehrbar verschlüsselten Wert (Hash) deiner IP-Adresse. Das Formular wird an unseren Webspace bei der ALL-INKL.COM – Neue Medien Münnich, Hauptstraße 68, 02742 Friedersdorf, übermittelt, der die Daten in unserem Auftrag verarbeitet und die E-Mail versendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Zusendung des Codes auf deine Anfrage), für den Missbrauchsschutz Art. 6 Abs. 1 lit. f DSGVO.</p>
 """,
-  "en": """<p id="lizenz"><strong>Activation code via form (Stem Player):</strong> If you request an activation code on the Stem Player page, we process your first and last name and your email address. We use them to create your personal code (it contains your name and email address), send it to you by email and store name, email address and code so we can resend the code if needed and communicate with you about the test. To protect against abuse we also store a non-reversible hash of your IP address for at most 24 hours. The form is sent to our web space at ALL-INKL.COM – Neue Medien Münnich, Hauptstraße 68, 02742 Friedersdorf, Germany, which processes the data on our behalf and sends the email. The legal basis is Art. 6(1)(b) GDPR (sending the code at your request) and, for abuse protection, Art. 6(1)(f) GDPR.</p>
+  "en": """<p id="lizenz"><strong>Activation code via form (Stem Session):</strong> If you request an activation code on the Stem Session page, we process your first and last name and your email address. We use them to create your personal code (it contains your name and email address), send it to you by email and store name, email address and code so we can resend the code if needed and keep you informed about the app. We keep these details for as long as we offer the app, or until you ask us to delete them. To protect against abuse we also store a non-reversible hash of your IP address for at most 24 hours. The form is sent to our web space at ALL-INKL.COM – Neue Medien Münnich, Hauptstraße 68, 02742 Friedersdorf, Germany, which processes the data on our behalf and sends the email. The legal basis is Art. 6(1)(b) GDPR (sending the code at your request) and, for abuse protection, Art. 6(1)(f) GDPR.</p>
 """,
 }
+
+LB = {
+  "de": {"title": "Installieren und freischalten", "privacy": "Hinweise zum Datenschutz"},
+  "en": {"title": "Install and activate", "privacy": "Privacy information"},
+}
+
+def license_box(a, lang, R):
+    """Kasten „Freischaltcode“ für fertige Apps mit "license_form" (die Beta-Fassung steckt in beta_box)."""
+    if not a.get("license_form") or not a.get("download") or beta_download(a):
+        return ""
+    s = a.get("license_steps", {}).get(lang, [])
+    steps = "<ol>" + "".join(f"<li>{e(x)}</li>" for x in s) + "</ol>" if s else ""
+    text = f'<p>{e(a["license_text"][lang])}</p>' if a.get("license_text") else ""
+    return f"""
+<section class="wrap">
+  <div class="beta" id="freischaltcode">
+    <h2>{LB[lang]['title']}</h2>
+    {text}
+    {steps}
+    {license_form(a, lang, R)}
+    <p class="dl-note">{e(SITE['email'])} · <a href="{R(PATHS['privacy'][lang])}#lizenz">{LB[lang]['privacy']}</a></p>
+  </div>
+</section>"""
 
 def beta_box(a, lang, R):
     t = T[lang]
     if beta_download(a):
-        # eigene Schritte/Knopftext pro App möglich (z. B. Freischaltcode bei Stem Player)
+        # eigene Schritte/Knopftext pro App möglich (z. B. Freischaltcode bei Stem Session)
         steps = "".join(f"<li>{e(x)}</li>" for x in a.get("beta_dl_steps", {}).get(lang, t["beta_dl_steps"]))
         return f"""
 <section class="wrap">
@@ -549,7 +575,7 @@ def build_app(a, lang):
       {store_button(a, lang, R)}
     </div>
   </div>
-</section>{beta_box(a, lang, R) if (beta_open(a) or beta_download(a)) else ""}{extra_boxes(a, lang, R)}
+</section>{beta_box(a, lang, R) if (beta_open(a) or beta_download(a)) else ""}{license_box(a, lang, R)}{extra_boxes(a, lang, R)}
 <section class="wrap">
   {shots}
   <div class="cols">
@@ -713,6 +739,22 @@ def build_privacy(apps, lang):
 # ---------------------------------------------------------------- Download-Statistik (intern)
 STATS_PATH = "intern/downloads"
 
+def build_aliases(a):
+    """Alte Adressen ("aliases" in app.json) leiten auf die aktuelle App-Seite weiter, Sprungmarken bleiben erhalten."""
+    for old in a.get("aliases", []):
+        for lang in LANGS:
+            for f in (app_path, app_privacy_path):
+                src, dst = f(old, lang), f(a["slug"], lang)
+                url = rel(src, dst)
+                p = OUT / src / "index.html"
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{e(nm(a, lang))}</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://{SITE['domain']}/{dst}">
+<script>location.replace("{url}" + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0; url={url}"></noscript></head>
+<body><p><a href="{url}">{e(nm(a, lang))}</a></p></body></html>
+""")
+
 def build_download_stats(apps):
     """Nicht verlinkte Seite: liest die Download-Zahlen der GitHub-Releases (keine Cookies, kein Tracking)."""
     repo = SITE.get("github_repo", "Lightshine1/amrichtigenplatz-website")
@@ -794,6 +836,8 @@ def main():
         for a in apps:
             build_app(a, lang)
             build_app_privacy(a, lang)
+    for a in apps:
+        build_aliases(a)
     build_download_stats(apps)
     # 404, CNAME, .nojekyll
     (OUT / "CNAME").write_text(SITE["domain"] + "\n")
