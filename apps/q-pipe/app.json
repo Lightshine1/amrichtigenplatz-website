@@ -6,8 +6,12 @@
   "appstore_url": "https://apps.apple.com/app/q-pipe/id6841054411",
   "testflight_url": "https://testflight.apple.com/join/dRrEs5f4",
   "price": {
-    "de": "30 Tage kostenlos testen, dann einmalig: Mac 29,99 € (inkl. iPad und iPhone), iPad 9,99 € (inkl. iPhone), iPhone 4,99 €",
-    "en": "Free 30-day trial, then a one-time purchase: Mac €29.99 (includes iPad and iPhone), iPad €9.99 (includes iPhone), iPhone €4.99"
+    "de": "Weihnachtsgeschenk: Vollversion bis 14. Januar 2027 kostenlos, danach einmalig 4,99 € – kein Abo",
+    "en": "Holiday gift: full version free until January 14, 2027, then a one-time €4.99 – no subscription"
+  },
+  "store_note": {
+    "de": "Weihnachtsgeschenk bis 14. Januar: App laden, in der App die Vollversion für 0 € freischalten und dauerhaft behalten.",
+    "en": "Holiday gift until January 14: get the app, unlock the full version for free inside it and keep it forever."
   },
   "order": 7,
   "privacy_updated": {"de": "November 2026", "en": "November 2026"},
