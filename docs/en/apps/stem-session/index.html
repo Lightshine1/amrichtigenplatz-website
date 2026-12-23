@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stem Session – Split or import stems, practise and play live</title>
+<meta name="description" content="Stem Session splits songs into stems on your Mac or imports the ones you already have. Turn down the part you sing or play, practise in your key and at your tempo, and play missing parts as a backing track on stage. Your whole team joins in on their phones.">
+<link rel="canonical" href="https://amrichtigenplatz.de/en/apps/stem-session/">
+<link rel="alternate" hreflang="en" href="https://amrichtigenplatz.de/en/apps/stem-session/">
+<link rel="alternate" hreflang="de" href="https://amrichtigenplatz.de/apps/stem-session/">
+<link rel="icon" type="image/png" href="../../../static/favicon.png">
+<link rel="apple-touch-icon" href="../../../static/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../../en/"><img src="../../../static/logo.png" alt="" width="34" height="38"><span>amrichtigenplatz</span></a>
+    <nav>
+      <a href="../../../en/#apps">Apps</a>
+      <a href="../../../en/guides/">Guides</a>
+      <a href="../../../en/support/">Support</a>
+      <a class="lang" href="../../../apps/stem-session/" hreflang="de" lang="de" aria-label="Language: Deutsch">DE</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="app-hero">
+  <div class="wrap app-hero-in">
+    <img class="icon-big" src="../../../assets/apps/stem-session/icon-512.webp" alt="" width="160" height="160">
+    <div>
+      <div class="cat">Music</div>
+      <h1>Stem Session</h1>
+      <p class="subtitle">Split or import stems, practise and play live</p>
+      <p class="lead">Stem Session splits songs into stems on your Mac or imports the ones you already have. Turn down the part you sing or play, practise in your key and at your tempo, and play missing parts as a backing track on stage. Your whole team joins in on their phones.</p>
+      <div class="btns"><a class="btn" href="https://github.com/Lightshine1/amrichtigenplatz-website/releases/download/stem-session-1.0/StemSession-1.0.dmg" download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for free</a><a class="btn btn-alt" href="../../../en/apps/stem-session/#android"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Android app (player)</a></div><p class="dl-note">Version 1.0 · 540.4 MB · Mac with Apple silicon, macOS 26 or later</p><p class="dl-note">Android app (player): version 1.0 · 2.0 MB · Android 8.0 or later</p>
+    </div>
+  </div>
+</section>
+<section class="wrap">
+  <div class="beta" id="freischaltcode">
+    <h2>Install and activate</h2>
+    <p>Get your code now and the Mac app stays free for you. All you need is your personal activation code – it arrives by email right away.</p>
+    <ol><li>Download Stem Session, open it and drag it into your Applications folder.</li><li>Enter your name and email below – your free activation code arrives by email.</li><li>Paste the code on first launch and click “Activate”.</li></ol>
+    <form class="lic" action="https://lizenz.amrichtigenplatz.de/anfordern.php" method="post" data-busy="Sending …" data-err="That didn&#x27;t work. Please email us at apps@amrichtigenplatz.de.">
+      <input type="hidden" name="lang" value="en">
+      <div class="lic-row"><label>First name<input name="vorname" required maxlength="40" autocomplete="given-name"></label>
+      <label>Last name<input name="nachname" required maxlength="40" autocomplete="family-name"></label></div>
+      <label>Email address<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label class="lic-hp" aria-hidden="true">Homepage<input name="homepage" tabindex="-1" autocomplete="off"></label>
+      <label class="lic-ok"><input type="checkbox" name="zustimmung" value="1" required> <span>I agree that my name and email address are processed to create and send the code (<a href="../../../en/privacy/#lizenz">privacy</a>).</span></label>
+      <p><button class="btn" type="submit">Request activation code</button></p>
+      <p class="lic-msg" role="status" aria-live="polite"></p>
+    </form>
+    <script>
+    document.querySelectorAll('form.lic').forEach(function (fm) {
+      fm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var b = fm.querySelector('button'), m = fm.querySelector('.lic-msg'), t = b.textContent;
+        b.disabled = true; b.textContent = fm.dataset.busy; m.textContent = ''; m.className = 'lic-msg';
+        fetch(fm.action, {method: 'POST', body: new FormData(fm), headers: {'Accept': 'application/json'}})
+          .then(function (r) { return r.json(); })
+          .then(function (j) { m.textContent = j.msg; m.classList.add(j.ok ? 'ok' : 'bad'); if (j.ok) fm.reset(); })
+          .catch(function () { m.textContent = fm.dataset.err; m.classList.add('bad'); })
+          .finally(function () { b.disabled = false; b.textContent = t; });
+      });
+    });
+    </script>
+    <p class="dl-note">apps@amrichtigenplatz.de · <a href="../../../en/privacy/#lizenz">Privacy information</a></p>
+  </div>
+</section>
+<section class="wrap">
+  <div class="beta extra" id="android">
+    <h2>Stem Session Player for Android</h2>
+    <p>The free player app for your team: load songs from your own team server, keep them offline and practise track by track or play them as backing tracks on stage. With key, tempo, click and loops, even in the background. Splitting songs is still done by the Mac app.</p>
+    <ol><li>Download the APK file on your Android device.</li><li>When you open it, Android asks whether installs from this source are allowed: turn on “Allow from this source” for your browser or files app in Settings and go back.</li><li>Tap Install and open Stem Session.</li><li>Enter your team server&#x27;s address, user name and password – done.</li></ol>
+    <p><a class="btn" href="https://github.com/Lightshine1/amrichtigenplatz-website/releases/download/stem-session-android-1.0/StemSession-Android-1.0.apk" download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download Android app</a></p>
+    <p class="dl-note">Android app (player): version 1.0 · 2.0 MB · Android 8.0 or later</p>
+    
+    <p class="dl-note"><a href="../../../en/apps/stem-session/privacy/">Privacy notes</a></p>
+  </div>
+</section>
+<section class="wrap">
+  <h2>On Mac</h2><div class="shots shots-mac"><img src="../../../assets/apps/stem-session/en-macos-1-mischpult.webp" alt="Stem Session – On Mac" loading="lazy" width="1600" height="1058"><img src="../../../assets/apps/stem-session/en-macos-2-abschnitte.webp" alt="Stem Session – On Mac" loading="lazy" width="1600" height="1058"><img src="../../../assets/apps/stem-session/en-macos-3-einstellungen.webp" alt="Stem Session – On Mac" loading="lazy" width="1600" height="1000"></div><h2>Team web app on the phone</h2><div class="shots shots-phone"><img src="../../../assets/apps/stem-session/en-iphone-1-player.webp" alt="Stem Session – Team web app on the phone" loading="lazy" width="660" height="1428"><img src="../../../assets/apps/stem-session/en-iphone-2-spuren.webp" alt="Stem Session – Team web app on the phone" loading="lazy" width="660" height="1428"><img src="../../../assets/apps/stem-session/en-iphone-3-lieder.webp" alt="Stem Session – Team web app on the phone" loading="lazy" width="660" height="1428"></div>
+  <div class="cols">
+    <article class="desc">
+      <h2>About the app</h2>
+      <p>Stem Session is made for musicians, worship teams and bands who want to practise songs properly or play backing tracks on stage. On your Mac you split a song into its individual stems or import stems you already have. You hear exactly what you need – and turn down the part you play or sing yourself.</p>
+<h3>Split songs into stems</h3>
+<ul>
+<li>Vocals and instrumental separately</li>
+<li>Lead vocals and backing vocals on their own</li>
+<li>Add more separation models, for example for drums, bass, guitar and piano. Many are free, and the app shows you how, step by step</li>
+<li>What a model may be used for is stated on its page; many are free for private use only</li>
+<li>Separation runs entirely on your Mac – no cloud, no uploading</li>
+<li>Queue and overnight mode: drop in your songs, your Mac splits them overnight</li>
+</ul>
+<h3>Import ready-made stems</h3>
+<ul>
+<li>Open individual tracks from your own recordings, your music software or purchased multitracks as a song</li>
+<li>Drag in files or a whole folder, the app sorts them by name</li>
+<li>Several files for the same stem, such as two guitars, are mixed together</li>
+</ul>
+<h3>Practise like in the rehearsal room</h3>
+<ul>
+<li>Mixer with volume, solo and mute for every stem</li>
+<li>Change the key in semitones without changing the tempo</li>
+<li>Slow down or speed up without changing the key</li>
+<li>Click and count-in on the detected beat</li>
+<li>Key and tempo are detected automatically</li>
+</ul>
+<h3>Live on stage</h3>
+<ul>
+<li>Someone missing in the band? Play their part as a backing track and perform the rest yourselves</li>
+<li>Volumes and key are saved for each song</li>
+<li>Play from your Mac, phone or tablet, saved songs even without internet</li>
+<li>For performances you need the necessary rights to the recordings</li>
+</ul>
+<h3>Sections</h3>
+<ul>
+<li>Verse, chorus and interlude are detected automatically</li>
+<li>Jump to any section with one click</li>
+<li>Loop a section, set your own markers</li>
+</ul>
+<h3>For the whole team</h3>
+<ul>
+<li>Publish to your team as a web app with one click</li>
+<li>Band members join in on their phone or tablet – in the browser or with the free player app for Android</li>
+<li>Playback, mixer, click, key, tempo and loop work on the Mac and in the player app</li>
+<li>Save songs offline for on the go</li>
+<li>Password-protected on your own web space</li>
+</ul>
+<h3>Easy to use</h3>
+<ul>
+<li>Drag in audio files – done</li>
+<li>Volumes, key and view are remembered per song</li>
+<li>For Macs with Apple silicon</li>
+<li>Interface in 10 languages: English, German, Spanish, Portuguese (Brazil), French, Italian, Dutch, Japanese, Korean and Chinese (Simplified)</li>
+</ul>
+<h3>Price</h3>
+<p>The Mac app is currently free; all you need is a personal activation code. Get yours now and the app stays free for you. Later users will have to pay. The player app for phones stays free.</p>
+    </article>
+    <aside class="facts">
+      <div class="facts-row"><span>Available for</span><span>Mac · Android</span></div>
+      <div class="facts-row"><span>Price</span><span>Currently free – and yours for good if you get your code now</span></div>
+      <div class="facts-row"><span>Version</span><span>1.0</span></div><div class="facts-row"><span>Requirements</span><span>Mac with Apple silicon, macOS 26 or later</span></div><div class="facts-row"><span>Android app (player)</span><span>1.0 · Android 8.0 or later</span></div>
+      <div class="facts-row"><span>Help & contact</span><span><a href="../../../en/support/">Support</a></span></div>
+      <div class="facts-row"><span>Privacy</span><span><a href="../../../en/apps/stem-session/privacy/">App privacy policy</a></span></div>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><strong>amrichtigenplatz GbR</strong><br>Weinbergsweg 17 · 97502 Euerbach</div>
+    <nav>
+      <a href="../../../en/support/">Support</a>
+      <a href="../../../en/privacy/">Privacy</a>
+      <a href="../../../en/legal-notice/">Legal notice</a>
+      <a href="../../../apps/stem-session/" lang="de">Deutsch</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
