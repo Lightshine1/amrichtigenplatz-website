@@ -276,6 +276,8 @@ def store_button(a, lang, R):
     out = '<div class="btns">' + "".join(btns) + "</div>"
     if dl:
         out += f'<p class="dl-note">{note}</p>'
+    if a.get("store_note"):  # z. B. „Mac-Version folgt“
+        out += f'<p class="dl-note">{e(a["store_note"][lang])}</p>'
     for n in extra_notes:
         out += f'<p class="dl-note">{n}</p>'
     return out
