@@ -107,18 +107,18 @@
     }
   ],
   "license_text": {
-    "de": "Wer jetzt einen Code holt, behält die Mac-App dauerhaft kostenlos. Zum Freischalten brauchst du nur deinen persönlichen Code – er kommt sofort per E-Mail.",
-    "en": "Get your code now and the Mac app stays free for you. All you need is your personal activation code – it arrives by email right away."
+    "de": "Wer jetzt einen Code holt, behält die Mac-App dauerhaft kostenlos. Der Freischaltcode kostet kein Geld. Im Gegenzug willigst du ein, dass wir dir gelegentlich Neuigkeiten und Angebote zu unseren Apps per E-Mail schicken. Abmelden kannst du dich jederzeit, dein Code bleibt gültig.",
+    "en": "Get your code now and the Mac app stays free for you. The activation code costs no money. In return, you agree that we may occasionally email you news and offers about our apps. You can unsubscribe at any time, your code will remain valid."
   },
   "license_steps": {
     "de": [
       "Stem Session laden, öffnen und in den Programme-Ordner ziehen.",
-      "Hier unten Name und E-Mail eintragen – dein kostenloser Freischaltcode kommt per E-Mail.",
+      "Hier unten Name und E-Mail eintragen und den Link in unserer E-Mail anklicken – dann bekommst du sofort deinen Freischaltcode.",
       "Code beim ersten Start einfügen und „Freischalten“ klicken."
     ],
     "en": [
       "Download Stem Session, open it and drag it into your Applications folder.",
-      "Enter your name and email below – your free activation code arrives by email.",
+      "Enter your name and email below and click the link in our email – you'll get your activation code right away.",
       "Paste the code on first launch and click “Activate”."
     ]
   }
