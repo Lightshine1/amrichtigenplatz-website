@@ -7,9 +7,15 @@
   "category": "music",
   "platforms": [
     "mac",
+    "iphone",
+    "ipad",
     "android"
   ],
-  "appstore_url": null,
+  "appstore_url": "https://apps.apple.com/app/id6846048235",
+  "store_note": {
+    "de": "Im App Store: der kostenlose Player für iPhone und iPad. Die Mac-App zum Vorbereiten der Lieder gibt es hier als Download.",
+    "en": "On the App Store: the free player for iPhone and iPad. The Mac app for preparing songs is available as a download here."
+  },
   "price": {
     "de": "Zurzeit kostenlos – und für dich dauerhaft, wenn du jetzt einen Code holst",
     "en": "Currently free – and yours for good if you get your code now"

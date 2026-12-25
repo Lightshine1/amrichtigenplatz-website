@@ -33,7 +33,7 @@ ABSCHNITTE
 
 ## Fürs ganze Team
 • Mit einem Klick als Web-App fürs Team veröffentlichen
-• Mitmusiker spielen am Handy oder Tablet mit – im Browser oder mit der kostenlosen Player-App für Android
+• Mitmusiker spielen am Handy oder Tablet mit – im Browser oder mit der kostenlosen Player-App für iPhone, iPad und Android
 • Abspielen, mischen, Klick, Tonart, Tempo und Schleife gibt es am Mac und in der Player-App
 • Lieder für unterwegs offline speichern
 • Passwortgeschützt auf eurem eigenen Webspace

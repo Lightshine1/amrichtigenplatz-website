@@ -13,6 +13,14 @@
     "de": "Weihnachtsgeschenk bis 14. Januar: App laden, in der App die Vollversion für 0 € freischalten und dauerhaft behalten.",
     "en": "Holiday gift until January 14: get the app, unlock the full version for free inside it and keep it forever."
   },
+  "press": [
+    {
+      "url": "https://fragfitty.de/artikel/kundenverwaltung-crm-apps-trainer-kleine-studios",
+      "name": "Frag Fitty",
+      "de": "Kundenverwaltung für Trainer und kleine Studios",
+      "en": "Client management for trainers and small studios (in German)"
+    }
+  ],
   "order": 7,
   "privacy_updated": {"de": "November 2026", "en": "November 2026"},
   "de": {

@@ -33,7 +33,7 @@ SECTIONS
 
 FOR THE WHOLE TEAM
 • Publish to your team as a web app with one click
-• Band members join in on their phone or tablet – in the browser or with the free player app for Android
+• Band members join in on their phone or tablet – in the browser or with the free player app for iPhone, iPad and Android
 • Playback, mixer, click, key, tempo and loop work on the Mac and in the player app
 • Save songs offline for on the go
 • Password-protected on your own web space

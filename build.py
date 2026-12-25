@@ -188,6 +188,13 @@ def desc_to_html(txt):
     if ul: out.append("</ul>")
     return "\n".join(out)
 
+def press_links(a, lang):
+    """Artikel über die App (Feld "press" in app.json)."""
+    if not a.get("press"):
+        return ""
+    lis = "".join(f'<li><a href="{e(x["url"])}">{e(x["name"])}: {e(x[lang])}</a></li>' for x in a["press"])
+    return f'\n<h3>{"Berichte" if lang == "de" else "In the press"}</h3>\n<ul>{lis}</ul>'
+
 # ---------------------------------------------------------------- Bilder
 def img(src, dst, width):
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -583,7 +590,7 @@ def build_app(a, lang):
   <div class="cols">
     <article class="desc">
       <h2>{t['about_app']}</h2>
-      {desc_to_html(L['description'])}
+      {desc_to_html(L['description'])}{press_links(a, lang)}
     </article>
     <aside class="facts">
       <div class="facts-row"><span>{t['available_for']}</span><span>{platforms(a, lang)}</span></div>
