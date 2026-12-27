@@ -1,0 +1,42 @@
+Blatt Pro Sheets is a full-featured spreadsheet app for the Mac. Ribbon, function names and keyboard shortcuts are what you're used to, so you can start right away.
+
+## Open and save Excel files
+Blatt Pro Sheets works directly with .xlsx. Anything the app can't edit, such as macros in .xlsm files, is preserved in the file. Open and save CSV and OpenDocument (.ods), and open .xls and .xlsb. Export to PDF.
+
+## About 500 functions
+• From SUM, VLOOKUP and XLOOKUP to FILTER, LET and LAMBDA
+• Dynamic array formulas that spill into neighboring cells
+• Input help with an explanation for every function
+• Trace precedents, check errors and evaluate formulas step by step
+
+## Analyze
+• Pivot tables and pivot charts with slicers and timelines
+• Sort, filter, subtotal, remove duplicates
+• Goal Seek, scenarios, data tables and Solver
+
+## Present
+• Charts from column to waterfall, and sparklines inside cells
+• Conditional formatting with data bars, color scales and icons
+• Table styles, cell formats, checkboxes
+• Print areas, headers and page breaks
+
+## Work safely
+• Data validation with drop-down lists
+• Protect sheets, encrypt files with a password
+• Notes and comments
+
+## Templates to get started
+Household budget, invoice, mileage log, work schedule, calendar and to-do list.
+
+## Make it yours
+• Command search: type a name, press Return, done
+• Customize the ribbon, toolbar and keyboard shortcuts
+• Interface in 10 languages
+
+## Private
+No account, no sign-in, no ads, no data collection. Your files stay where you save them – on your Mac or in your iCloud Drive.
+
+## No subscription
+Tell us what you're missing or what could work better: apps@amrichtigenplatz.de.
+
+Microsoft, Word and Excel are trademarks of the Microsoft group of companies. Blatt Pro is an independent product and is not affiliated with Microsoft.

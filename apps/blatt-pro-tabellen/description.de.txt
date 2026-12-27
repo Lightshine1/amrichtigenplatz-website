@@ -1,0 +1,42 @@
+Blatt Pro Tabellen ist eine vollwertige Tabellenkalkulation für den Mac. Menüband, Funktionsnamen und Tastenkürzel sind so, wie du sie kennst – du kannst sofort loslegen.
+
+## Excel-Dateien öffnen und speichern
+Blatt Pro Tabellen arbeitet direkt mit .xlsx. Was die App nicht bearbeiten kann, zum Beispiel Makros in .xlsm-Dateien, bleibt in der Datei erhalten. CSV und OpenDocument (.ods) öffnen und speichern, dazu .xls und .xlsb öffnen. Ausgabe als PDF.
+
+## Rund 500 Funktionen
+• Von SUMME über SVERWEIS und XVERWEIS bis FILTER, LET und LAMBDA
+• Dynamische Matrixformeln, die in Nachbarzellen überlaufen
+• Eingabehilfe mit Erklärung zu jeder Funktion
+• Spuren zum Vorgänger, Fehlerprüfung und schrittweise Auswertung
+
+## Auswerten
+• Pivot-Tabellen und Pivot-Diagramme mit Datenschnitten und Zeitachsen
+• Sortieren, Filtern, Teilergebnisse, Duplikate entfernen
+• Zielwertsuche, Szenarien, Datentabellen und Solver
+
+## Zeigen
+• Diagramme von Säule bis Wasserfall und Sparklines in der Zelle
+• Bedingte Formatierung mit Datenbalken, Farbskalen und Symbolen
+• Tabellenformatvorlagen, Zellenformate, Kontrollkästchen
+• Druckbereich, Kopfzeilen und Seitenumbrüche
+
+## Sicher arbeiten
+• Datenüberprüfung mit Auswahllisten
+• Blätter schützen, Dateien mit Kennwort verschlüsseln
+• Notizen und Kommentare
+
+## Vorlagen zum Loslegen
+Haushaltsbuch, Rechnung, Fahrtenbuch, Dienstplan, Kalender und Aufgabenliste.
+
+## So, wie du es brauchst
+• Befehlssuche: Namen eintippen, Enter, fertig
+• Menüband, Symbolleiste und Tastenkürzel selbst einrichten
+• Oberfläche in 10 Sprachen
+
+## Privat
+Kein Konto, keine Anmeldung, keine Werbung, keine Datenerfassung. Deine Dateien liegen dort, wo du sie speicherst – auf dem Mac oder in deinem iCloud Drive.
+
+## Kein Abo
+Sag uns, was dir fehlt oder was besser gehen könnte: apps@amrichtigenplatz.de.
+
+Microsoft, Word und Excel sind Marken der Microsoft-Unternehmensgruppe. Blatt Pro ist ein eigenständiges Produkt und steht in keiner Verbindung zu Microsoft.

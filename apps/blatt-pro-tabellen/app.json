@@ -1,0 +1,36 @@
+{
+  "slug": "blatt-pro-tabellen",
+  "name": "Blatt Pro Tabellen",
+  "category": "productivity",
+  "platforms": [
+    "mac"
+  ],
+  "price": {
+    "de": "Zum Start kostenlos",
+    "en": "Free at launch"
+  },
+  "order": 5,
+  "beta": false,
+  "privacy_updated": {
+    "de": "Dezember 2026",
+    "en": "December 2026"
+  },
+  "de": {
+    "subtitle": "Tabellenkalkulation für XLSX",
+    "promo": "Rechnen wie gewohnt: rund 500 Funktionen, Pivot, Diagramme und bedingte Formatierung. Öffnet und speichert .xlsx. Kein Abo, kein Konto, keine Werbung."
+  },
+  "en": {
+    "subtitle": "Formulas, charts & pivots",
+    "promo": "Spreadsheets the way you know them: about 500 functions, pivots, charts and conditional formatting. Opens and saves .xlsx. No subscription, no account, no ads.",
+    "name": "Blatt Pro Sheets"
+  },
+  "screenshots": {
+    "mac": [
+      "macos-01-start",
+      "macos-03-formeln",
+      "macos-04-pivot",
+      "macos-05-diagramme",
+      "macos-06-bedingt"
+    ]
+  }
+}

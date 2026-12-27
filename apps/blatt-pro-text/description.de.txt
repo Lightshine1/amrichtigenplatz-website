@@ -1,0 +1,40 @@
+Blatt Pro Text ist eine vollwertige Textverarbeitung für den Mac. Menüband, Formatvorlagen und Tastenkürzel sind dort, wo du sie erwartest – du kannst sofort loslegen.
+
+## Word-Dateien öffnen und speichern
+Blatt Pro Text arbeitet direkt mit .docx. Was die App nicht bearbeiten kann, zum Beispiel Makros in .docm-Dateien, bleibt in der Datei erhalten. Dazu kommen Word-Vorlagen, RTF, OpenDocument-Text und reiner Text; alte .doc-Dateien lassen sich öffnen. Ausgabe als PDF.
+
+## Vom Brief bis zur Hausarbeit
+• Formatvorlagen, Designs und mehrstufige Listen
+• Inhaltsverzeichnis, Fuß- und Endnoten, Querverweise, Index
+• Zitate und Literaturverzeichnis, zum Beispiel im Stil APA
+• Kopf- und Fußzeilen, Seitenzahlen, Abschnitte und Spalten
+• Mathematische Formeln
+
+## Tabellen, Bilder, Diagramme
+• Tabellen mit Formatvorlagen, die auch rechnen: „=SUMME(OBEN)“ eintippen, Enter
+• Bilder zuschneiden, korrigieren und vom Text umfließen lassen
+• Diagramme, Formen, Schaubilder, Textfelder und Freihandzeichnen
+
+## Gemeinsam überarbeiten
+• Änderungen nachverfolgen, annehmen und ablehnen
+• Kommentare am Rand
+• Zwei Fassungen vergleichen, Dokumente schützen
+
+## Serienbriefe, Umschläge, Etiketten
+Empfänger aus einer Excel- oder CSV-Datei nehmen, Felder einsetzen, Vorschau ansehen, fertig.
+
+## Vorlagen zum Loslegen
+Brief nach DIN 5008, Rechnung, Bericht, Protokoll, Lebenslauf und Notiz. Eigene Vorlagen legst du daneben ab.
+
+## So, wie du es brauchst
+• Befehlssuche: Namen eintippen, Enter, fertig
+• Menüband, Symbolleiste und Tastenkürzel selbst einrichten
+• Oberfläche in 10 Sprachen
+
+## Privat
+Kein Konto, keine Anmeldung, keine Werbung, keine Datenerfassung. Deine Dateien liegen dort, wo du sie speicherst – auf dem Mac oder in deinem iCloud Drive.
+
+## Kein Abo
+Sag uns, was dir fehlt oder was besser gehen könnte: apps@amrichtigenplatz.de.
+
+Microsoft, Word und Excel sind Marken der Microsoft-Unternehmensgruppe. Blatt Pro ist ein eigenständiges Produkt und steht in keiner Verbindung zu Microsoft.
