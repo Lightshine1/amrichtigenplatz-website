@@ -726,6 +726,7 @@ def build_privacy(apps, lang):
 {LIZ["de"] if lizform else ""}
 <h2>6. Links zum App Store</h2>
 <p>Links zum App Store führen zu Angeboten der Apple Inc. bzw. Apple Distribution International Ltd. Erst wenn du einen solchen Link anklickst, werden Daten an Apple übermittelt. Für Käufe und Downloads im App Store gilt die Datenschutzerklärung von Apple.</p>
+<p>Unsere Links zum App Store enthalten eine Kampagnenkennung. Apple zeigt uns damit nur zusammengefasst, wie viele Downloads über diese Website kommen. Einzelne Personen können wir nicht erkennen.</p>
 <h2>7. Unsere Apps</h2>
 <p>Für jede App gibt es eine eigene Datenschutzerklärung:</p>
 <ul>{applinks}</ul>
@@ -752,6 +753,7 @@ def build_privacy(apps, lang):
 {LIZ["en"] if lizform else ""}
 <h2>6. Links to the App Store</h2>
 <p>Links to the App Store lead to services of Apple Inc. and Apple Distribution International Ltd. Data is only transferred to Apple once you click such a link. Purchases and downloads in the App Store are subject to Apple's privacy policy.</p>
+<p>Our links to the App Store contain a campaign identifier. It lets Apple show us, in aggregated form only, how many downloads come from this website. We cannot identify individual people.</p>
 <h2>7. Our apps</h2>
 <p>Each app has its own privacy policy:</p>
 <ul>{applinks}</ul>
