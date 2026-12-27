@@ -259,7 +259,14 @@ def page(path, lang, title, body, alt_path, description=""):
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(head)
 
-def store_button(a, lang, R):
+def store_url(a, campaign):
+    """App-Store-Link mit Kampagne: Apple zeigt dann in App Analytics, wie viele Downloads von hier kommen."""
+    if not SITE.get("appstore_provider") or a.get("campaign") is False:
+        return a["appstore_url"]
+    sep = "&" if "?" in a["appstore_url"] else "?"
+    return f'{a["appstore_url"]}{sep}pt={SITE["appstore_provider"]}&ct={campaign}&mt=8'
+
+def store_button(a, lang, R, campaign=None):
     t = T[lang]
     btns = []
     dl = a.get("download")
@@ -271,7 +278,7 @@ def store_button(a, lang, R):
         href = dl.get("url") or R("downloads/" + dl["file"])  # url = GitHub-Release (zählt Downloads, ohne Cookies)
         btns.append(f'<a class="btn" href="{e(href)}" download>{DOWNLOAD_SVG}{t["beta_download"] if beta_download(a) else t["download"]}</a>')
     if a.get("appstore_url"):
-        btns.append(f'<a class="btn" href="{e(a["appstore_url"])}">{APPLE_SVG}{t["appstore"]}</a>')
+        btns.append(f'<a class="btn" href="{e(store_url(a, campaign or f"website-{lang}"))}">{APPLE_SVG}{t["appstore"]}</a>')
     # weitere Direkt-Downloads (z. B. Android-APK), jeweils mit Anleitung weiter unten (#<id>)
     extra_notes = []
     for x in a.get("extra_downloads", []):
@@ -505,7 +512,7 @@ def build_guide(g, apps, lang):
     <p class="cat">{t['guide_cta']}</p>
     <h2><a href="{R(app_path(a['slug'], lang))}">{e(nm(a, lang))}</a></h2>
     <p>{e(a[lang]['promo'])}</p>
-    {store_button(a, lang, R)}
+    {store_button(a, lang, R, "ratgeber")}
   </div>
 </aside>"""
     body = f"""
