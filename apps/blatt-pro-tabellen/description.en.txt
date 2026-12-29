@@ -1,9 +1,11 @@
-Blatt Pro Sheets is a full-featured spreadsheet app for the Mac. Ribbon, function names and keyboard shortcuts are what you're used to, so you can start right away.
+Click. Open. Calculate. In our test, Blatt Pro Sheets was ready well ahead of every other office app we tried, up to 4 times as fast.* And it still has everything you expect from a serious spreadsheet: more than 500 functions, pivot tables, charts, conditional formatting.
+
+On average, it opens everyday spreadsheets about twice as fast as Microsoft Excel. There's nothing to relearn. You just stop waiting.
 
 ## Open and save Excel files
-Blatt Pro Sheets works directly with .xlsx. Anything the app can't edit, such as macros in .xlsm files, is preserved in the file. Open and save CSV and OpenDocument (.ods), and open .xls and .xlsb. Export to PDF.
+Blatt Pro Sheets works directly with .xlsx. Macros don't run, but they stay safely in your .xlsm files. Open and save CSV and OpenDocument (.ods), and open .xls and .xlsb files. Export to PDF.
 
-## About 500 functions
+## More than 500 functions
 • From SUM, VLOOKUP and XLOOKUP to FILTER, LET and LAMBDA
 • Dynamic array formulas that spill into neighboring cells
 • Input help with an explanation for every function
@@ -28,15 +30,19 @@ Blatt Pro Sheets works directly with .xlsx. Anything the app can't edit, such as
 ## Templates to get started
 Household budget, invoice, mileage log, work schedule, calendar and to-do list.
 
-## Make it yours
+## Your ribbon, your rules
+• Build your own tabs and groups, just drag commands in
+• Every icon large, medium or small, with or without a label, colorful or plain
+• Your own keyboard shortcuts, plus profiles for different tasks
 • Command search: type a name, press Return, done
-• Customize the ribbon, toolbar and keyboard shortcuts
 • Interface in 10 languages
 
 ## Private
 No account, no sign-in, no ads, no data collection. Your files stay where you save them – on your Mac or in your iCloud Drive.
 
-## No subscription
+## No subscription, but always listening
 Tell us what you're missing or what could work better: apps@amrichtigenplatz.de.
 
 Microsoft, Word and Excel are trademarks of the Microsoft group of companies. Blatt Pro is an independent product and is not affiliated with Microsoft.
+
+* App launch to blank document, app opened before. Our own test on December 29, 2026, on a Mac with M2 Pro. All results and the method are in our guide “Which office app starts fastest on a Mac?”.

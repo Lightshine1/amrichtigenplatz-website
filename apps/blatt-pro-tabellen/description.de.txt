@@ -1,9 +1,11 @@
-Blatt Pro Tabellen ist eine vollwertige Tabellenkalkulation für den Mac. Menüband, Funktionsnamen und Tastenkürzel sind so, wie du sie kennst – du kannst sofort loslegen.
+Klick. Da. Rechnen. Blatt Pro Tabellen war in unserem Test deutlich schneller startklar als jedes andere geprüfte Office-Programm, bis zu 4-mal so schnell.* Und trotzdem ist alles da, was eine große Tabellenkalkulation ausmacht: über 500 Funktionen, Pivot-Tabellen, Diagramme, bedingte Formatierung.
+
+Alltagstabellen öffnet Blatt Pro Tabellen im Schnitt rund doppelt so schnell wie Microsoft Excel. Du musst nichts neu lernen. Du musst nur nicht mehr warten.
 
 ## Excel-Dateien öffnen und speichern
-Blatt Pro Tabellen arbeitet direkt mit .xlsx. Was die App nicht bearbeiten kann, zum Beispiel Makros in .xlsm-Dateien, bleibt in der Datei erhalten. CSV und OpenDocument (.ods) öffnen und speichern, dazu .xls und .xlsb öffnen. Ausgabe als PDF.
+Blatt Pro Tabellen arbeitet direkt mit .xlsx. Makros werden nicht ausgeführt, bleiben in .xlsm-Dateien aber erhalten. CSV und OpenDocument (.ods) öffnen und speichern, dazu .xls und .xlsb öffnen. Ausgabe als PDF.
 
-## Rund 500 Funktionen
+## Über 500 Funktionen
 • Von SUMME über SVERWEIS und XVERWEIS bis FILTER, LET und LAMBDA
 • Dynamische Matrixformeln, die in Nachbarzellen überlaufen
 • Eingabehilfe mit Erklärung zu jeder Funktion
@@ -28,15 +30,19 @@ Blatt Pro Tabellen arbeitet direkt mit .xlsx. Was die App nicht bearbeiten kann,
 ## Vorlagen zum Loslegen
 Haushaltsbuch, Rechnung, Fahrtenbuch, Dienstplan, Kalender und Aufgabenliste.
 
-## So, wie du es brauchst
+## Dein Menüband, deine Regeln
+• Eigene Reiter und Gruppen bauen, Befehle einfach hineinziehen
+• Jedes Symbol groß, mittel oder klein, mit oder ohne Beschriftung, farbig oder schlicht
+• Eigene Tastenkürzel, dazu Profile für verschiedene Aufgaben
 • Befehlssuche: Namen eintippen, Enter, fertig
-• Menüband, Symbolleiste und Tastenkürzel selbst einrichten
 • Oberfläche in 10 Sprachen
 
 ## Privat
 Kein Konto, keine Anmeldung, keine Werbung, keine Datenerfassung. Deine Dateien liegen dort, wo du sie speicherst – auf dem Mac oder in deinem iCloud Drive.
 
-## Kein Abo
+## Kein Abo, dafür ein offenes Ohr
 Sag uns, was dir fehlt oder was besser gehen könnte: apps@amrichtigenplatz.de.
 
 Microsoft, Word und Excel sind Marken der Microsoft-Unternehmensgruppe. Blatt Pro ist ein eigenständiges Produkt und steht in keiner Verbindung zu Microsoft.
+
+* Programmstart bis zum leeren Dokument, Programme zuvor schon geöffnet. Eigene Messung vom 29. Dezember 2026 auf einem Mac mit M2 Pro. Alle Werte und die Messweise stehen in unserem Ratgeber „Welches Office-Programm startet am Mac am schnellsten?“.

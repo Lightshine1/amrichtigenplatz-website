@@ -16,20 +16,20 @@
     "en": "December 2026"
   },
   "de": {
-    "subtitle": "Textverarbeitung für DOCX",
-    "promo": "Schreiben wie gewohnt: Menüband, Formatvorlagen, Serienbriefe und Änderungen nachverfolgen. Öffnet und speichert .docx. Kein Abo, kein Konto, keine Werbung."
+    "subtitle": "Schnelle Textverarbeitung",
+    "promo": "Klick. Da. Schreiben. Bis zu 4-mal so schnell startklar wie andere Office-Programme. Kein Abo, kein Konto, keine Werbung."
   },
   "en": {
-    "subtitle": "Write & edit DOCX documents",
-    "promo": "Writing the way you know it: ribbon, styles, mail merge and track changes. Opens and saves .docx. No subscription, no account, no ads."
+    "subtitle": "Fast, full DOCX editing",
+    "promo": "Click. Open. Write. Ready up to 4 times as fast as other office apps. No subscription, no account, no ads."
   },
   "screenshots": {
     "mac": [
-      "macos-01-start",
-      "macos-02-docx",
-      "macos-03-lang",
-      "macos-04-pruefen",
-      "macos-05-serie"
+      "macos-01-tempo",
+      "macos-02-vertraut",
+      "macos-03-anpassen",
+      "macos-04-lang",
+      "macos-05-pruefen"
     ]
   }
 }

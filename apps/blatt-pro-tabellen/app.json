@@ -16,21 +16,21 @@
     "en": "December 2026"
   },
   "de": {
-    "subtitle": "Tabellenkalkulation für XLSX",
-    "promo": "Rechnen wie gewohnt: rund 500 Funktionen, Pivot, Diagramme und bedingte Formatierung. Öffnet und speichert .xlsx. Kein Abo, kein Konto, keine Werbung."
+    "subtitle": "Schnelle Tabellenkalkulation",
+    "promo": "Klick. Da. Rechnen. Bis zu 4-mal so schnell startklar wie andere Office-Programme. Kein Abo, kein Konto, keine Werbung."
   },
   "en": {
-    "subtitle": "Formulas, charts & pivots",
-    "promo": "Spreadsheets the way you know them: about 500 functions, pivots, charts and conditional formatting. Opens and saves .xlsx. No subscription, no account, no ads.",
+    "subtitle": "Fast formulas, charts & pivots",
+    "promo": "Click. Open. Calculate. Ready up to 4 times as fast as other office apps. No subscription, no account, no ads.",
     "name": "Blatt Pro Sheets"
   },
   "screenshots": {
     "mac": [
-      "macos-01-start",
-      "macos-03-formeln",
-      "macos-04-pivot",
-      "macos-05-diagramme",
-      "macos-06-bedingt"
+      "macos-01-tempo",
+      "macos-02-vertraut",
+      "macos-03-anpassen",
+      "macos-04-formeln",
+      "macos-05-pivot"
     ]
   }
 }

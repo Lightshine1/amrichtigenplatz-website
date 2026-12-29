@@ -1,7 +1,9 @@
-Blatt Pro Text is a full-featured word processor for the Mac. Ribbon, styles and keyboard shortcuts are where you expect them, so you can start right away.
+Click. Open. Write. In our test, Blatt Pro Text was ready well ahead of every other office app we tried, up to 4 times as fast.* And it still has everything you expect from a serious word processor: ribbon, styles, tables of contents, mail merge, track changes.
+
+It opens short documents about twice as fast as Microsoft Word. There's nothing to relearn. You just stop waiting.
 
 ## Open and save Word files
-Blatt Pro Text works directly with .docx. Anything the app can't edit, such as macros in .docm files, is preserved in the file. It also handles Word templates, RTF, OpenDocument text and plain text, and opens old .doc files. Export to PDF.
+Blatt Pro Text works directly with .docx. Macros don't run, but they stay safely in your .docm files. It also handles Word templates, RTF, OpenDocument text and plain text, and opens old .doc files. Export to PDF.
 
 ## From letters to term papers
 • Styles, themes and multilevel lists
@@ -26,15 +28,19 @@ Take recipients from an Excel or CSV file, insert fields, check the preview, don
 ## Templates to get started
 Letter, invoice, report, minutes, résumé and note. Add your own templates alongside them.
 
-## Make it yours
+## Your ribbon, your rules
+• Build your own tabs and groups, just drag commands in
+• Every icon large, medium or small, with or without a label, colorful or plain
+• Your own keyboard shortcuts, plus profiles for different tasks
 • Command search: type a name, press Return, done
-• Customize the ribbon, toolbar and keyboard shortcuts
 • Interface in 10 languages
 
 ## Private
 No account, no sign-in, no ads, no data collection. Your files stay where you save them – on your Mac or in your iCloud Drive.
 
-## No subscription
+## No subscription, but always listening
 Tell us what you're missing or what could work better: apps@amrichtigenplatz.de.
 
 Microsoft, Word and Excel are trademarks of the Microsoft group of companies. Blatt Pro is an independent product and is not affiliated with Microsoft.
+
+* App launch to blank document, app opened before. Our own test on December 29, 2026, on a Mac with M2 Pro. All results and the method are in our guide “Which office app starts fastest on a Mac?”.

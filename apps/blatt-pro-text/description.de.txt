@@ -1,7 +1,9 @@
-Blatt Pro Text ist eine vollwertige Textverarbeitung für den Mac. Menüband, Formatvorlagen und Tastenkürzel sind dort, wo du sie erwartest – du kannst sofort loslegen.
+Klick. Da. Schreiben. Blatt Pro Text war in unserem Test deutlich schneller startklar als jedes andere geprüfte Office-Programm, bis zu 4-mal so schnell.* Und trotzdem ist alles da, was eine große Textverarbeitung ausmacht: Menüband, Formatvorlagen, Verzeichnisse, Serienbriefe, Änderungsverfolgung.
+
+Kurze Texte öffnet Blatt Pro Text rund doppelt so schnell wie Microsoft Word. Du musst nichts neu lernen. Du musst nur nicht mehr warten.
 
 ## Word-Dateien öffnen und speichern
-Blatt Pro Text arbeitet direkt mit .docx. Was die App nicht bearbeiten kann, zum Beispiel Makros in .docm-Dateien, bleibt in der Datei erhalten. Dazu kommen Word-Vorlagen, RTF, OpenDocument-Text und reiner Text; alte .doc-Dateien lassen sich öffnen. Ausgabe als PDF.
+Blatt Pro Text arbeitet direkt mit .docx. Makros werden nicht ausgeführt, bleiben in .docm-Dateien aber erhalten. Dazu kommen Word-Vorlagen, RTF, OpenDocument-Text und reiner Text; alte .doc-Dateien lassen sich öffnen. Ausgabe als PDF.
 
 ## Vom Brief bis zur Hausarbeit
 • Formatvorlagen, Designs und mehrstufige Listen
@@ -26,15 +28,19 @@ Empfänger aus einer Excel- oder CSV-Datei nehmen, Felder einsetzen, Vorschau an
 ## Vorlagen zum Loslegen
 Brief nach DIN 5008, Rechnung, Bericht, Protokoll, Lebenslauf und Notiz. Eigene Vorlagen legst du daneben ab.
 
-## So, wie du es brauchst
+## Dein Menüband, deine Regeln
+• Eigene Reiter und Gruppen bauen, Befehle einfach hineinziehen
+• Jedes Symbol groß, mittel oder klein, mit oder ohne Beschriftung, farbig oder schlicht
+• Eigene Tastenkürzel, dazu Profile für verschiedene Aufgaben
 • Befehlssuche: Namen eintippen, Enter, fertig
-• Menüband, Symbolleiste und Tastenkürzel selbst einrichten
 • Oberfläche in 10 Sprachen
 
 ## Privat
 Kein Konto, keine Anmeldung, keine Werbung, keine Datenerfassung. Deine Dateien liegen dort, wo du sie speicherst – auf dem Mac oder in deinem iCloud Drive.
 
-## Kein Abo
+## Kein Abo, dafür ein offenes Ohr
 Sag uns, was dir fehlt oder was besser gehen könnte: apps@amrichtigenplatz.de.
 
 Microsoft, Word und Excel sind Marken der Microsoft-Unternehmensgruppe. Blatt Pro ist ein eigenständiges Produkt und steht in keiner Verbindung zu Microsoft.
+
+* Programmstart bis zum leeren Dokument, Programme zuvor schon geöffnet. Eigene Messung vom 29. Dezember 2026 auf einem Mac mit M2 Pro. Alle Werte und die Messweise stehen in unserem Ratgeber „Welches Office-Programm startet am Mac am schnellsten?“.
