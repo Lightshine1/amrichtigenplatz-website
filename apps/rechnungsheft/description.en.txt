@@ -1,0 +1,59 @@
+Invoice done. Day done.
+
+You enjoy your work. The invoice afterwards, not so much? Then Rechnungsheft is for you: choose a customer, enter your service, issue, send. The app takes care of VAT, totals, numbering and the right format.
+
+Made for freelancers, the self-employed and small businesses based in Germany. Free, no subscription, no account. For as many invoices as you like.
+
+## Done before your coffee gets cold
+• A few questions when you start, after that you only see what you need
+• Use customers from your contacts
+• Save services and items once, use them again and again
+• Preview of the finished invoice, side by side on Mac and iPad
+• Send by email, share or print
+• Code on the invoice that your customer scans with a banking app
+
+## E-invoice? Sorted
+• ZUGFeRD for businesses: a normal PDF with the e-invoice inside
+• XRechnung for public authorities
+• Plain PDF for private customers
+• Got an e-invoice and only saw code? Open it, read it, keep it
+
+## Kleinunternehmer? One tick
+• The note under § 19 UStG goes on your invoice by itself
+• The turnover limit stays in view
+• Charging VAT works just as well: 19 %, 7 %, exempt, customers abroad
+• If required information is missing, the app tells you before you send
+
+## Who still owes you?
+• Open, overdue, paid: one look is enough
+• Partial payments and early payment discounts
+• Consecutive numbers in your own format
+• Issued invoices stay unchanged in the archive
+
+## Your tax advisor will love you
+• All documents and lists in one package instead of a shoebox
+• Lists for Excel and as CSV, plus an export for tax audits
+• Filter by period, customer or keyword
+
+## Your numbers are nobody's business
+• No account, no ads, no data collection
+• Your invoices are on your device, not on our server
+• App lock with Face ID, Touch ID or passcode
+• Encrypted backup with your password
+
+## Need more? Rechnungsheft Plus
+Pay €9.99 once, no subscription, for Mac, iPhone and iPad:
+• Quotations, order confirmations and delivery notes, turned into an invoice with one tap
+• Partial and final invoices
+• Recurring invoices
+• Payment reminders and overdue notices
+• Multiple businesses
+• More layouts and your own letterhead
+• Scan receipts with iPhone or iPad
+
+## Just want to try it?
+Create a test business and start writing. Every page says MUSTER (sample) in big letters, and you can delete it all when you're done. You can try Plus there for free, too.
+
+Invoices can be written in German or English. Rechnungsheft does not replace tax advice.
+
+Missing something? Write to us: support@amrichtigenplatz.de

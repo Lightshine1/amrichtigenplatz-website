@@ -1,0 +1,40 @@
+{
+  "slug": "rechnungsheft",
+  "name": "Rechnungsheft",
+  "category": "productivity",
+  "platforms": [
+    "mac",
+    "iphone",
+    "ipad"
+  ],
+  "price": {
+    "de": "Rechnungen schreiben kostenlos. Plus einmalig 9,99 €, kein Abo",
+    "en": "Writing invoices is free. Plus is a one-time €9.99, no subscription"
+  },
+  "order": 3,
+  "privacy_updated": {
+    "de": "Januar 2027",
+    "en": "January 2027"
+  },
+  "de": {
+    "subtitle": "Rechnung schreiben ohne Abo",
+    "promo": "Rechnung fertig. Feierabend. E-Rechnungen und ganz normale Rechnungen auf Mac, iPhone und iPad. So viele du willst, ohne Abo und ohne Konto."
+  },
+  "en": {
+    "subtitle": "German e-invoices, no subscription",
+    "promo": "Invoice done. Day done. German e-invoices and plain invoices on Mac, iPhone and iPad. As many as you like, no subscription, no account."
+  },
+  "screenshots": {
+    "iphone": [
+      "iphone-01-feierabend",
+      "iphone-02-kostenlos-plus",
+      "iphone-03-schreiben",
+      "iphone-06-offen",
+      "iphone-07-eingang"
+    ]
+  },
+  "beta_thanks": {
+    "de": "Als Dankeschön bekommst du Rechnungsheft Plus kostenlos.",
+    "en": "As a thank-you, you'll get Rechnungsheft Plus for free."
+  }
+}

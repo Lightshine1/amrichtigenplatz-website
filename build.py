@@ -53,7 +53,8 @@ T = {
   "soon": "Coming soon",
   "beta_btn": "Beta-Tester werden",
   "beta_title": "Beta-Tester werden",
-  "beta_text": "{app} ist fast fertig. Teste die App schon jetzt über TestFlight, Apples offizielles Testprogramm, und hilf mit deinem Feedback, sie besser zu machen. Als Dankeschön bekommst du die fertige App kostenlos.",
+  "beta_text": "{app} ist fast fertig. Teste die App schon jetzt über TestFlight, Apples offizielles Testprogramm, und hilf mit deinem Feedback, sie besser zu machen.",
+  "beta_thanks": "Als Dankeschön bekommst du die fertige App kostenlos.",
   "beta_steps": ["Schreib uns eine kurze E-Mail mit deinem Vornamen, der App und deinem Gerät ({dev}).", "Du bekommst von Apple eine Einladung per E-Mail.", "Installiere die kostenlose App „TestFlight“ aus dem App Store, öffne die Einladung – fertig."],
   "beta_mail": "Jetzt per E-Mail anmelden",
   "beta_privacy": "Hinweise zum Datenschutz",
@@ -103,7 +104,8 @@ T = {
   "soon": "Coming soon",
   "beta_btn": "Become a beta tester",
   "beta_title": "Become a beta tester",
-  "beta_text": "{app} is almost ready. Try it now through TestFlight, Apple's official testing program, and help make it better with your feedback. As a thank-you, you'll get the finished app for free.",
+  "beta_text": "{app} is almost ready. Try it now through TestFlight, Apple's official testing program, and help make it better with your feedback.",
+  "beta_thanks": "As a thank-you, you'll get the finished app for free.",
   "beta_steps": ["Send us a short email with your first name, the app and your device ({dev}).", "You'll receive an invitation from Apple by email.", "Install the free “TestFlight” app from the App Store, open the invitation – done."],
   "beta_mail": "Sign up by email",
   "beta_privacy": "Privacy information",
@@ -460,7 +462,7 @@ def beta_box(a, lang, R):
 <section class="wrap">
   <div class="beta" id="beta">
     <h2>{t['beta_title']}</h2>
-    <p>{e(t['bd_text' if direct else 'beta_text'].format(app=nm(a, lang)))}</p>
+    <p>{e(t['bd_text' if direct else 'beta_text'].format(app=nm(a, lang)))}{'' if direct else ' ' + e((a.get('beta_thanks') or {}).get(lang) or t['beta_thanks'])}</p>
     <ol>{steps}</ol>
     <p>{btn}</p>
     <p class="dl-note">{e(SITE['email'])} · <a href="{R(PATHS['privacy'][lang])}#beta">{t['beta_privacy']}</a></p>
